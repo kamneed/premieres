@@ -199,7 +199,7 @@ const mark=e=>own(marks,e.id)?marks[e.id]:'';
 const card=e=>`<button class="card" data-id="${esc(e.id)}">${face(e)}${mark(e)?`<em>${mark(e)=='d'?DONE[kind(e)]:'Жду'}</em>`:''}${badge(e)}</button>`;
 const mine=e=>{$('vme').innerHTML=[['w','Жду'],...(out(e)||mark(e)=='d'?[['d',DONE[kind(e)]]]:[])].map(([k,v])=>`<button class="btn q" data-m="${k}" aria-pressed="${mark(e)==k}">${v}</button>`).join('')+'<button class="btn q" id="share">Поделиться</button>'};
 // Реакции: Firebase Realtime Database без SDK. Эти настройки не секретные: писать каждому разрешено только под своим номером (database.rules.json).
-const FB={key:'',url:''},AUTH='https://identitytoolkit.googleapis.com/v1/accounts:signUp',TOK='https://securetoken.googleapis.com/v1/token';
+const FB={key:'AIzaSyDJyvPEM0_rfUR8joSdZl1OzZapAILwLYk',url:'https://premieres-2frt5-default-rtdb.europe-west1.firebasedatabase.app'},AUTH='https://identitytoolkit.googleapis.com/v1/accounts:signUp',TOK='https://securetoken.googleapis.com/v1/token';
 const RX={fire:['🔥','Огонь'],heart:['❤️','Люблю'],love:['😍','Восторг'],wow:['🤯','Взрыв мозга'],cry:['😭','Слёзы'],bored:['🥱','Скучно']};
 let pool={},me=null,idt='',till=0,signing=null,es=null,pend=null;try{me=JSON.parse(localStorage.getItem('me'))}catch{}
 const keep=()=>{try{localStorage.setItem('me',JSON.stringify(me))}catch{}};
