@@ -4,17 +4,23 @@
     "people": {
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+        ".validate": "newData.isString() && newData.val().length <= 30 && newData.val().matches(/^[^.$#\\[\\]\\/]+$/)"
       }
     },
     "r": {
       "$event": {
         ".validate": "$event.matches(/^[a-zA-Z0-9-]+$/) && $event.length <= 60",
-        "$uid": {
-          ".write": "auth != null && auth.uid === $uid",
-          "e": { ".validate": "newData.isString() && newData.val().matches(/^(fire|heart|love|wow|cry|bored)$/)" },
-          "m": { ".validate": "newData.isString() && newData.val().matches(/^(w|d)$/)" },
-          "$other": { ".validate": false }
+        "$who": {
+          ".write": "auth != null && (auth.uid === $who || (root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who))",
+          "e": {
+            ".validate": "newData.isString() && newData.val().matches(/^(fire|heart|love|wow|cry|bored)$/)"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().matches(/^(w|d)$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     }
