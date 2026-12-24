@@ -51,19 +51,6 @@
   "pal": "ice",
   "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/c/c6/FFVIIRevelation.jpg/500px-FFVIIRevelation.jpg"
  },
- "zelda": {
-  "title": "The Legend of Zelda",
-  "kind": "film",
-  "prec": "day",
-  "date": "2027-04-30",
-  "at": null,
-  "where": "В кино",
-  "note": "Дату уже несколько раз переносили.",
-  "link": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(film)",
-  "scene": "forest",
-  "pal": "moss",
-  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/7/77/%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0_%D0%BE_%D0%97%D0%B5%D0%BB%D1%8C%D0%B4%D0%B5_%28%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%29.jpg/500px-%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0_%D0%BE_%D0%97%D0%B5%D0%BB%D1%8C%D0%B4%D0%B5_%28%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%29.jpg"
- },
  "starfighter": {
   "title": "Звёздные войны: Звёздный истребитель",
   "kind": "film",
