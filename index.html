@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Ждём премьеры</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3b0a14;--deep:#26060c;--ink:#fff1ec;--soft:#e9b9b2;--line:#7a2c38;--acc:#ffd257;--on:#2a0a0a;--d:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+h1{font:800 32px/1 var(--d)}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--acc);color:var(--on);font-weight:600}
+.btn.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+#hero{position:relative;height:clamp(430px,62vh,600px);overflow:hidden;background:var(--deep)}
+#hart,#hart svg{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,#0000 75%),linear-gradient(90deg,#0008,#0000 65%)}
+#hero .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding-block:28px}
+#hero h2{font:800 clamp(38px,6vw,64px)/.98 var(--d);max-width:15em;text-wrap:balance;overflow-wrap:anywhere}
+#hero p{max-width:60ch}
+#clock{display:flex;gap:clamp(14px,3vw,34px)}
+#clock div{min-width:1.4em;font-size:15px}
+#clock b{display:block;font:800 clamp(60px,10vw,120px)/.85 var(--d);font-variant-numeric:tabular-nums}
+#msg{padding-block:64px;max-width:620px}
+#msg h2,.sec{font:800 34px/1.05 var(--d)}
+#msg p{margin-block:10px 20px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:32px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--deep)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;padding-bottom:40px}
+.card{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:6px;overflow:hidden;text-align:left;color:#fff;background:#111;box-shadow:0 10px 22px #0005;transition:transform .18s;display:block;width:100%}
+.card:hover{transform:translateY(-5px)}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card i{position:absolute;inset:30% 0 0;background:linear-gradient(0deg,var(--n) 35%,transparent)}
+.card>span{position:absolute;inset:auto 0 0;padding:14px;display:block}
+.card b{display:block;font:800 74px/.8 var(--d);color:var(--l)}
+.card b.w{font-size:42px;line-height:.92}
+.card small{display:block;font-size:14px;line-height:1.35}
+.card strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 25px/1 var(--d);margin-block:10px 5px;overflow-wrap:anywhere}
+#past .card{filter:saturate(.45)}
+footer{background:var(--deep);color:var(--soft);font-size:14px;padding-block:20px}
+dialog{border:0;padding:0;border-radius:10px;background:var(--deep);color:var(--ink);width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#120206cc}
+.two{display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px;padding:24px}
+.two h2{font:800 36px/1 var(--d);overflow-wrap:anywhere}
+.two .card{pointer-events:none;box-shadow:none}
+.info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.info p{white-space:pre-line;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form>*{grid-column:1/-1}form>.h{grid-column:auto}
+label,legend{font-size:14px;color:var(--soft)}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 12px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px}
+textarea{min-height:76px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:6px}
+.pick button{height:64px;padding:0;border:0;border-radius:6px;overflow:hidden;background:none}
+.pick svg{width:100%;height:100%;display:block}
+#pals button{height:44px}
+.pick [aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+#err{color:var(--acc)}
+ .card img,#hart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hart .bl{filter:blur(28px) brightness(.6);transform:scale(1.15)}
+#hart .ps{inset:28px max(4vw,calc(50% - 580px)) 28px auto;width:auto;height:calc(100% - 56px);aspect-ratio:2/3;border-radius:6px}
+#find .box{padding:20px;display:grid;gap:14px}#find h2{font:800 36px/1 var(--d)}
+#res{display:grid;gap:8px}
+#res button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:8px;border:0;border-radius:6px;background:var(--bg)}
+#res button:hover{background:var(--line)}
+#res .th{position:relative;width:56px;height:80px;border-radius:4px;overflow:hidden;background:var(--line)}
+#res .th *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#res strong{display:block;line-height:1.25}#res small{display:block;font-size:14px;color:var(--soft)}
+footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline}
+#toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);padding:10px 16px;border-radius:8px}
+#toast button{min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline}
+@media(max-width:480px){.w6{display:none}}
+@media(max-width:680px){#hart .ps{display:none}#hart .bl{filter:none;transform:none}.two{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.two>.card{width:180px}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card b{font-size:60px}.card b.w{font-size:32px}.card strong{font-size:22px}.card>span{padding:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><h1>Ждём премьеры</h1><button class="btn" id="add" hidden>Добавить<span class="w6"> событие</span></button></div></header>
+<section id="hero" hidden><div id="hart" aria-hidden="true"></div><div class="in"><p id="hmeta"></p><h2 id="htitle"></h2><div id="clock" role="timer"></div><button class="btn q" id="hmore">Подробнее</button></div></section>
+<main class="in">
+<div id="msg" role="status"><h2>Открываем афишу…</h2></div>
+<div id="body" hidden>
+<div class="bar"><div class="chips" id="chips" role="group" aria-label="Тип события"></div></div>
+<div class="wall" id="wall"></div>
+<section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
+</div></main>
+<footer><div class="in">Даты премьер переносят, а в разных странах они могут отличаться. Время показано по вашему часовому поясу. Данные и обложки: TVmaze, Википедия, Викиданные. <button id="login">Вход для редактора</button></div></footer>
+<dialog id="view" aria-labelledby="vtitle"><div class="two"><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn" id="edit">Изменить</button><button class="btn q" id="del">Удалить</button><button class="btn q" id="vclose">Закрыть</button></div></div></div></dialog>
+<dialog id="ed" aria-labelledby="edh"><div class="two"><div class="card" id="prev"></div><form id="f" novalidate>
+<h2 id="edh">Новое событие</h2>
+<label>Название<input id="title" maxlength="90" autocomplete="off"></label>
+<label class="h">Тип<select id="kind"></select></label>
+<label class="h">Дата известна<select id="prec"><option value="day">до дня</option><option value="month">до месяца</option><option value="year">только год</option><option value="none">пока нет</option></select></label>
+<label class="h" id="Lday">Дата<input id="day" type="date"></label>
+<label class="h" id="Ltime">Время, если известно<input id="time" type="time"></label>
+<label class="h" id="Lmonth">Месяц<select id="month"></select></label>
+<label class="h" id="Lyear">Год<input id="year" type="number" inputmode="numeric" min="2000" max="2100"></label>
+<label>Где смотреть или играть<input id="where" maxlength="80" placeholder="HBO Max, кино, PS5…"></label>
+<label>Обложка<input id="img" type="url" maxlength="600" placeholder="https://, иначе будет рисунок"></label>
+<fieldset><legend>Рисунок</legend><div class="pick" id="scenes"></div></fieldset>
+<fieldset><legend>Цвета</legend><div class="pick" id="pals"></div></fieldset>
+<label>Заметка<textarea id="note" maxlength="600"></textarea></label>
+<label>Ссылка<input id="link" type="url" maxlength="400" placeholder="https://"></label>
+<p id="err" role="alert" hidden></p>
+<div class="row"><button class="btn" id="save">Сохранить</button><button class="btn q" type="button" id="cancel">Отмена</button></div>
+</form></div></dialog>
+<dialog id="find" aria-labelledby="fh"><div class="box"><h2 id="fh">Что ждём?</h2><label>Название сериала, фильма, игры, книги, альбома<input id="q" type="search" autocomplete="off" enterkeyhint="search"></label><p id="qs" role="status"></p><div id="res"></div><div class="row"><button class="btn q" id="manual">Заполнить вручную</button><button class="btn q" id="fclose">Закрыть</button></div></div></dialog>
+<dialog id="key" aria-labelledby="kh"><form class="box" id="kf" style="padding:20px"><h2 id="kh" style="font:800 36px/1 var(--d)">Вход для редактора</h2><p>Ключ нужен только тем, кто добавляет события. Он хранится в этом браузере и отправляется только в GitHub.</p><label>Ключ GitHub<input id="tok" type="password" autocomplete="off"></label><p id="kerr" role="alert"></p><div class="row"><button class="btn">Войти</button><button class="btn q" type="button" id="kout">Выйти</button><button class="btn q" type="button" id="kclose">Закрыть</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Вернуть</button></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KINDS={tv:'Сериал',film:'Кино',game:'Игра',music:'Музыка',book:'Книга',other:'Другое'};
+const DEF={tv:'castle',film:'comic',game:'peaks',music:'stage',book:'forest',other:'space'};
+// верх неба, низ неба, дальний план, ближний план, свет
+const PALS={violet:['#221c4e','#7b5fa8','#40366f','#15112e','#ffe3a1'],acid:['#06302f','#12a08c','#0d5a58','#05201f','#ff7ac0'],ember:['#5a1414','#f0682a','#8a2418','#260909','#ffe08a'],ice:['#123a63','#8fc9e8','#3b74a0','#0b2238','#ffffff'],rose:['#6b1746','#ff8f8f','#a52f5c','#2e0a20','#ffe9b8'],gold:['#7a4a08','#ffc94d','#a8690f','#2f1b04','#fff6d0'],moss:['#17402c','#a8c66c','#2f6b43','#0b2417','#fff0a8'],cobalt:['#10207a','#3f7bff','#1b36a8','#0a1140','#ff5a4a']};
+const NAMES={castle:'Замок',city:'Город',space:'Космос',peaks:'Горы',stage:'Сцена',forest:'Лес',sea:'Море',tunnel:'Тоннель',comic:'Комикс'};
+const PN={violet:'Фиолетовая ночь',acid:'Бирюза и розовый',ember:'Огонь',ice:'Лёд',rose:'Закат',gold:'Золото',moss:'Зелень',cobalt:'Синий и красный'};
+const R=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,C=(x,y,r,c,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`,P=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`;
+const ridge=(W,y,amp,step,r)=>{let d=`M-40 420V${y}`;for(let x=-40;x<W+step;x+=step)d+=`L${x+step/2} ${y-amp*(.4+r()*.6)}L${x+step} ${y+r()*amp*.2}`;return d+`V420Z`};
+const stars=(W,h,n,c,r)=>Array.from({length:n},()=>C(r()*W,r()*h,.5+r()*1.1,c,'opacity=".8"')).join('');
+const SC={
+castle(W,X,[a,b,f,n,l],r){let s=stars(W,200,W/9,l,r)+C(X+62,92,38,l)+C(X+52,84,7,a,'opacity=".15"')+C(X+76,100,10,a,'opacity=".15"')+P(ridge(W,235,60,110,r),f);
+ const T=(x,y,w,h)=>R(x,y,w,h,n)+P(`M${x-4} ${y}L${x+w/2} ${y-w*1.7}L${x+w+4} ${y}Z`,n)+R(x+w*.62,y,w*.38,h,l,'opacity=".13"')+[.2,.45].map(k=>`<rect x="${x+w/2-2}" y="${y+h*k}" width="4" height="9" rx="2" fill="${l}"/>`).join('');
+ s+=T(X-88,172,20,90)+T(X-52,136,26,130)+T(X-12,104,24,160)+T(X+26,150,28,110)+T(X+70,182,18,80)+R(X-80,205,160,60,n)+[0,1,2,3,4,5].map(i=>C(X-66+i*26,226,2.6,l)).join('');
+ return s+P(`M-10 420V285Q${X-150} 250 ${X-90} 246H${X+92}Q${X+160} 256 ${W+10} 290V420Z`,n)},
+city(W,X,[a,b,f,n,l],r){let s=C(X,150,72,l)+[0,1,2,3].map(i=>R(X-80,160+i*16,160,3+i*2,b)).join('');
+ for(const[c,w,lo,op]of[[f,34,120,.55],[n,46,175,.9]])for(let x=-10;x<W;x+=w*(.8+r()*.5)){const y=lo+r()*90,k=w*(.7+r()*.3);s+=R(x,y,k,300,c)+(r()>.5?R(x+k/2,y-22,2,24,c):'');for(let i=0;i<k/9-1;i++)for(let j=0;j<11;j++)if(r()>.68)s+=R(x+5+i*9,y+9+j*13,4,6,l,`opacity="${op*(.4+r()*.6)}"`)}
+ return s+Array.from({length:W/14|0},()=>{const x=r()*W,y=r()*300;return`<path d="M${x} ${y}l-5 26" stroke="${l}" stroke-width=".8" opacity=".35"/>`}).join('')},
+space(W,X,[a,b,f,n,l],r){return stars(W,400,W/3,l,r)+C(X,170,84,f)+`<path d="M${X-59} 110a84 84 0 0 0 118 120a96 96 0 0 1-118-120" fill="${n}" opacity=".5" transform="rotate(0)"/>`+C(X-26,140,13,b,'opacity=".6"')+C(X+30,195,20,b,'opacity=".4"')+C(X+22,122,7,b,'opacity=".5"')+`<g transform="rotate(-18 ${X} 170)"><path d="M${X-84} 170A134 28 0 1 0 ${X+84} 170" fill="none" stroke="${l}" stroke-width="7"/></g>`+C(X+118,70,14,l)+P(`M-10 420V350Q${W/2} 285 ${W+10} 350V420Z`,n)},
+peaks(W,X,[a,b,f,n,l],r){return C(X+20,140,50,l)+P(ridge(W,235,120,130,r),f,'opacity=".6"')+P(`M${X-150} 330L${X-20} 95L${X+16} 150L${X+34} 135L${X+150} 330Z`,f)+P(`M${X-20} 95L${X+16} 150L${X+34} 135L${X+150} 330H${X+10}L${X-8} 190Z`,n,'opacity=".45"')+P(`M${X-20} 95L${X-48} 146L${X-28} 138L${X-16} 156L${X-4} 140L${X+10} 141Z`,l)+P(ridge(W,300,70,80,r),n)+[0,1,2].map(i=>`<path d="M${X-110+i*24} ${90+i*13}q6-6 10 0q5-6 10 0" fill="none" stroke="${n}" stroke-width="2"/>`).join('')},
+stage(W,X,[a,b,f,n,l],r){let s='';for(let i=-3;i<4;i++)s+=P(`M${X+i*36-4} 20L${X+i*85-34} 290H${X+i*85+34}L${X+i*36+4} 20Z`,i%2?l:b,`opacity="${i%2?.3:.5}"`)+C(X+i*36,20,7,l);
+ s+=R(0,8,W,8,n)+P(`M${X-120} 262H${X+120}L${X+140} 290H${X-140}Z`,f)+C(X,192,10,n)+P(`M${X-13} 206h26l5 34-9 24h-5l-4-20-4 20h-5l-9-24Z`,n)+`<path d="M${X+24} 264V196" stroke="${n}" stroke-width="3"/>`;
+ for(let x=-5;x<W+10;x+=19){const y=284+r()*16;s+=C(x,y,9,n)+R(x-12,y+7,24,150,n)+(r()>.55?`<path d="M${x+8} ${y+16}L${x+13} ${y-26}" stroke="${n}" stroke-width="5" stroke-linecap="round"/>`:'')}return s},
+forest(W,X,[a,b,f,n,l],r){let s=C(X,135,46,l);const row=(y,h,c,st,o)=>{for(let x=-20;x<W+20;x+=st*(.7+r()*.5)){const H=h*(.7+r()*.5),w=H*.36;s+=[0,.24,.48].map((k,i)=>P(`M${x} ${y-H*(1-k)}L${x+w*(.55+i*.22)} ${y-H*(.55-k*.9)}H${x-w*(.55+i*.22)}Z`,c,o)).join('')+R(x-3,y-H*.2,6,200,c,o)}s+=R(0,y-4,W,200,c,o)};
+ row(250,110,f,30,'opacity=".55"');row(285,140,f,46,'');row(335,170,n,82,'');return s+C(X-40,262,2.5,l)+C(X+30,280,2.5,l)+C(X+66,250,2,l)},
+sea(W,X,[a,b,f,n,l],r){let s=C(X,165,62,l)+R(0,205,W,220,f);for(let i=0;i<7;i++)s+=R(X-58+i*7+r()*8,212+i*10,104-i*14,3,l,'opacity=".8" rx="1.5"');
+ s+=P(`M${X-64} 214H${X+50}L${X+34} 240H${X-46}Z`,n)+R(X-8,112,4,104,n)+P(`M${X-2} 116Q${X+50} 160 ${X+34} 204H${X-2}Z`,n)+P(`M${X-12} 126Q${X-40} 170 ${X-54} 204H${X-12}Z`,n,'opacity=".85"');
+ for(const[y,o]of[[262,.5],[300,1]]){let d=`M-20 420V${y}`;for(let x=-20;x<W+40;x+=48)d+=`q12-16 24 0t24 0`;s+=P(d+'V420Z',n,`opacity="${o}"`)}return s},
+tunnel(W,X,[a,b,f,n,l],r){let s=R(0,0,W,400,n);[[1,f,.45],[.74,f,.75],[.52,f,1],[.34,b,1],[.19,l,1]].forEach(([k,c,o])=>{const w=190*k,t=195-185*k,B=205+110*k;s+=P(`M${X-w} ${B}V${t+w}A${w} ${w} 0 0 1 ${X+w} ${t+w}V${B}Z`,n)+P(`M${X-w+7*k} ${B}V${t+w}A${w-7*k} ${w-7*k} 0 0 1 ${X+w-7*k} ${t+w}V${B}Z`,c,`opacity="${o}"`)});
+ s+=P(`M${X-30} 226H${X+30}L${X+190} 420H${X-190}Z`,n)+[-1,1].map(i=>P(`M${X+i*14} 226h${i*3}L${X+i*92} 420h${-i*12}Z`,l,'opacity=".75"')).join('');for(let i=0;i<6;i++){const y=238+i*i*6,w=22+(y-226)*.62;s+=R(X-w,y,w*2,2+i,f)}
+ return s+C(X,176,8,n)+P(`M${X-11} 226l3-36q8-8 16 0l3 36Z`,n)},
+comic(W,X,[a,b,f,n,l],r){let s='';for(let i=0;i<14;i++){const t=i*Math.PI/7,u=t+Math.PI/14;s+=P(`M${X} 160L${X+1400*Math.cos(t)} ${160+1400*Math.sin(t)}L${X+1400*Math.cos(u)} ${160+1400*Math.sin(u)}Z`,f)}
+ let d='';for(let i=0;i<24;i++){const t=i*Math.PI/12,q=i%2?70:104+r()*16;d+=(i?'L':'M')+(X+q*Math.cos(t)).toFixed(1)+' '+(160+q*Math.sin(t)).toFixed(1)}s+=`<path d="${d}Z" fill="${n}" transform="translate(7 8)"/>`+P(d+'Z',l);
+ s+=P(`M${X+10} 98L${X-34} 170H${X-4}L${X-16} 224L${X+36} 146H${X+5}L${X+26} 98Z`,n);for(let y=0;y<9;y++)for(let x=0;x<W/14;x++)s+=C(x*14+(y%2)*7,282+y*13,1.5+y*.75,n);return s}};
+let gid=0;
+function art(e,W=300){let h=7;for(const c of e.id+e.title)h=(h*31+c.charCodeAt(0))>>>0;const r=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const p=pal(e),g='g'+gid++;return`<svg viewBox="0 0 ${W} 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset=".75" stop-color="${p[1]}"/></linearGradient></defs>${R(0,0,W,400,`url(#${g})`)}${SC[scene(e)](W,W>480?W*.7:W/2,p,r)}</svg>`}
+const pic=(e,c='')=>/^https:\/\//.test(e.img||'')?`<img class="${c}" src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'';
+addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),pal=e=>PALS[own(PALS,e.pal)?e.pal:'violet'],scene=e=>own(SC,e.scene)?e.scene:'space',kind=e=>own(KINDS,e.kind)?e.kind:'other';
+const pl=(n,a,b,c)=>{const d=n%10,h=n%100;return d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c},days=n=>pl(n,'день','дня','дней');
+const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+// when: day -> date либо at (мс UTC); month -> "2027-03"; year -> "2027"
+function when(e){const at=typeof e.at=='number'&&isFinite(e.at)?e.at:null;const[y,m,d]=String(e.date||'').split('-').map(Number);
+ if(e.prec=='day'&&(at!=null||(y&&m&&d))){const t=at!=null?new Date(at):new Date(y,m-1,d);return{t,end:at!=null?at+864e5:+new Date(y,m-1,d+1),exact:true}}
+ if(e.prec=='month'&&y&&m)return{end:+new Date(y,m,1),text:MON[m-1]+' '+y};
+ if(e.prec=='year'&&y)return{end:+new Date(y+1,0,1),text:y+' год'};return{end:Infinity,text:'Дата неизвестна'}}
+const mid=t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()),diff=t=>Math.round((mid(t)-mid(new Date))/864e5);
+const out=e=>{const w=when(e);return w.exact?diff(w.t)<0&&w.t<Date.now():w.end<=Date.now()};
+const key=e=>{const w=when(e);return w.exact?+w.t:w.end};
+const dstr=(e,full)=>{const w=when(e);return w.exact?w.t.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric',...(full&&{weekday:'long'})}).replace(/\s*г\.$/,'')+(full&&e.at!=null?', '+w.t.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):''):w.text};
+function face(e){const w=when(e),p=pal(e);let b,s='',c='';if(w.exact){const n=diff(w.t);if(n>0){b=n;s=days(n)}else if(n==0){c='w';b=w.t>Date.now()||e.at==null?'Сегодня':'Уже вышло'}else{b=-n;s=days(-n)+' назад'}}else{c='w';b=w.text[0].toUpperCase()+w.text.slice(1)}
+ return`${art(e)}${pic(e)}<i style="--n:${p[3]}"></i><span style="--l:${p[4]}"><b class="${c}">${esc(b)}</b><small>${s}</small><strong>${esc(e.title||'Название события')}</strong><small>${KINDS[kind(e)]}${w.exact?', '+esc(dstr(e)):''}</small></span>`}
+let ev=[],db=null,write=false,filt='all',cur=null,edId=null,st={},gone=null,lead=null,today='',loaded=false,TT;
+const card=e=>`<button class="card" data-id="${esc(e.id)}">${face(e)}</button>`;
+function render(){if(!loaded)return;today=new Date().toDateString();$('msg').hidden=ev.length>0;$('body').hidden=!ev.length;
+ if(!ev.length)say('Афиша пока пустая','Добавьте первую премьеру: понадобятся название и дата, а постер нарисуется сам.');
+ const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old=s.filter(out).reverse();if(filt!='all'&&!ev.some(e=>kind(e)==filt))filt='all';
+ const f=e=>filt=='all'||kind(e)==filt;lead=up.find(e=>when(e).exact&&(when(e).t>Date.now()||diff(when(e).t)==0))||null;
+ $('chips').innerHTML=[['all','Все'],...Object.entries(KINDS).filter(([k])=>ev.some(e=>kind(e)==k))].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==filt}">${v}</button>`).join('');
+ $('wall').innerHTML=up.filter(f).map(card).join('')||'<p>Здесь пока нет будущих премьер.</p>';$('pwall').innerHTML=old.filter(f).map(card).join('');$('past').hidden=!old.some(f);
+ $('hero').hidden=!lead;if(lead){$('htitle').textContent=lead.title;$('hmeta').textContent=[KINDS[kind(lead)],dstr(lead,1),lead.where].filter(Boolean).join(', ');hart();tick()}}
+function hart(){const h=$('hero');if(lead&&h.clientHeight)$('hart').innerHTML=art(lead,Math.max(240,Math.round(400*h.clientWidth/h.clientHeight)))+pic(lead,'bl')+pic(lead,'ps')}
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('hero').clientWidth;if(w!=lw){lw=w;hart()}});ro.observe($('hero'));
+function tick(){if(loaded&&today&&today!=new Date().toDateString())return render();if(!lead)return;let s=Math.floor((when(lead).t-Date.now())/1000);
+ if(s<=0){$('clock').innerHTML=`<div><b>${lead.at==null?'Сегодня':'Уже вышло'}</b></div>`;return}
+ const v=[[s/86400|0,'день','дня','дней'],[(s%86400)/3600|0,'час','часа','часов'],[(s%3600)/60|0,'минута','минуты','минут'],[s%60,'секунда','секунды','секунд']];
+ $('clock').innerHTML=v.map(([n,...w])=>`<div><b>${n}</b>${pl(n,...w)}</div>`).join('')}
+setInterval(tick,1000);
+function say(h,p){$('msg').innerHTML=`<h2>${h}</h2><p>${p}</p>`;$('msg').hidden=false}
+function toast(t,u){$('tt').textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
+function show(id){const e=ev.find(x=>x.id==id);if(!e)return;cur=e;$('vcard').innerHTML=face(e);$('vtitle').textContent=e.title;$('vdate').textContent=[dstr(e,1),e.where].filter(Boolean).join('\n');$('vnote').textContent=e.note||'';$('vnote').hidden=!e.note;
+ const w=when(e);let l='';if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
+ if(w.exact&&!out(e)){const z=n=>String(n).padStart(2,'0'),D=t=>`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}`,I=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),n=new Date(w.t);n.setDate(n.getDate()+1);
+ l+=`<a class="btn q" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.title)}&amp;dates=${e.at!=null?I(e.at)+'/'+I(e.at+36e5):D(w.t)+'/'+D(n)}">В Google Календарь</a>`}
+ $('vlinks').innerHTML=l;$('edit').hidden=$('del').hidden=!write;if(!$('view').open)$('view').showModal()}
+const F=['title','kind','prec','day','time','month','year','where','note','link','img'];
+function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,note:v.note,link:v.link,img:v.img,scene:st.scene,pal:st.pal};
+ if(v.prec=='day'){e.date=v.day;if(v.day&&v.time)e.at=+new Date(v.day+'T'+v.time)}else if(v.prec=='month')e.date=v.year+'-'+v.month;else if(v.prec=='year')e.date=v.year;return e}
+function sync(){const p=$('prec').value;$('Lday').hidden=$('Ltime').hidden=p!='day';$('Lmonth').hidden=p!='month';$('Lyear').hidden=p!='month'&&p!='year';const e={id:edId,...read()};$('prev').innerHTML=face(e);
+ for(const[i,k]of[['scenes','scene'],['pals','pal']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v==st[k])}
+function thumbs(){$('scenes').innerHTML=Object.keys(SC).map(k=>`<button type="button" data-v="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${art({id:'x',title:k,scene:k,pal:st.pal})}</button>`).join('')}
+function open(e,s){const z=n=>String(n).padStart(2,'0'),now=new Date,ks=Object.keys(PALS);edId=e?.id||crypto.randomUUID();st=s?.st||{isNew:!e,scene:e?scene(e):DEF.tv,pal:e&&own(PALS,e.pal)?e.pal:ks[Math.random()*ks.length|0],touched:!!e};if(s)edId=s.id;
+ let v={title:'',kind:'tv',prec:'day',day:'',time:'',month:z(now.getMonth()+1),year:now.getFullYear(),where:'',note:'',link:'',img:''};
+ if(e){for(const k of['title','where','note','link','img'])v[k]=e[k]||'';v.kind=kind(e);v.prec=['day','month','year'].includes(e.prec)?e.prec:'none';const d=String(e.date||'').split('-');if(e.prec=='day'){v.day=e.date;if(e.at!=null){const t=new Date(e.at);v.day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;v.time=z(t.getHours())+':'+z(t.getMinutes())}}if(e.prec=='month'){v.year=d[0];v.month=d[1]}if(e.prec=='year')v.year=d[0]}
+ if(s)v=s.v;for(const k of F)$(k).value=v[k];$('edh').textContent=st.isNew?'Новое событие':'Изменить событие';$('err').hidden=true;thumbs();sync();if(!$('ed').open)$('ed').showModal();$('title').focus()}
+$('kind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('month').innerHTML=MON.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
+$('pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" data-v="${k}" title="${PN[k]}" aria-label="${PN[k]}" style="background:linear-gradient(90deg,${p[0]} 25%,${p[1]} 25% 50%,${p[3]} 50% 75%,${p[4]} 75%)"></button>`).join('');
+const snap=()=>void(()=>({ed:$('ed').open?{id:edId,st,v:Object.fromEntries(F.map(k=>[k,$(k).value]))}:null}));
+$('f').oninput=e=>{if(e.target.id=='kind'&&!st.touched)st.scene=DEF[$('kind').value];sync();snap()};
+$('scenes').onclick=e=>{const b=e.target.closest('button');if(b){st.scene=b.dataset.v;st.touched=true;sync();snap()}};
+$('pals').onclick=e=>{const b=e.target.closest('button');if(b){st.pal=b.dataset.v;thumbs();sync();snap()}};
+const fail=t=>{$('err').textContent=t;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})};
+const why=x=>/denied|grant|permission|writer|forbid|40[134]/i.test((x?.code||'')+(x?.message||''))?'У вас доступ только на просмотр. Войдите с ключом редактора внизу страницы.':'Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.';
+$('f').onsubmit=async x=>{x.preventDefault();const e=read(),y=+$('year').value;if(!e.title)return fail('Напишите название события.');if(e.prec=='day'&&!e.date)return fail('Укажите дату или выберите, что она известна только до месяца или года.');if((e.prec=='month'||e.prec=='year')&&!(y>=2000&&y<=2100))return fail('Укажите год четырьмя цифрами.');if(e.link&&!/^https:\/\//.test(e.link))return fail('Ссылка должна начинаться с https://');if(e.img&&!/^https:\/\//.test(e.img))return fail('Адрес обложки должен начинаться с https://');if(!db)return fail('Нет связи с общей афишей. Обновите страницу.');
+ $('save').disabled=true;try{await db.doc('events/'+edId).set(e);$('ed').close();snap();toast('Сохранено')}catch(q){fail(why(q))}$('save').disabled=false};
+$('cancel').onclick=()=>$('ed').close();$('ed').onclose=snap;$('vclose').onclick=()=>$('view').close();
+for(const i of['view','ed'])$(i).addEventListener('click',e=>{if(i=='view'&&e.target==$(i))$(i).close()});
+$('add').onclick=()=>{$('q').value='';$('res').innerHTML='';$('qs').textContent='';$('find').showModal();$('q').focus()};$('edit').onclick=()=>{$('view').close();open(cur)};$('hmore').onclick=()=>show(lead.id);
+$('del').onclick=async()=>{const{id,...d}=cur;try{await db.doc('events/'+id).delete();gone={id,d};$('view').close();toast('Событие удалено',1)}catch(q){$('view').close();toast(why(q))}};
+$('undo').onclick=async()=>{$('toast').hidden=true;try{await db.doc('events/'+gone.id).set(gone.d)}catch(q){toast(why(q))}};
+for(const i of['wall','pwall'])$(i).onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;render()}};
+
+// Хранилище: events.json в репозитории этого сайта. Читают все, пишет тот, у кого есть ключ GitHub.
+const REPO=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||location.hostname):'local/test';
+const API=`https://api.github.com/repos/${REPO}/contents/events.json`;
+let token='';try{token=localStorage.getItem('gh')||''}catch{}
+const b64=t=>{let o='';for(const c of new TextEncoder().encode(t))o+=String.fromCharCode(c);return btoa(o)},un64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(o={}){const x=await fetch(API,{cache:'no-store',...o,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!x.ok)throw Error('GitHub '+x.status);return x.json()}
+const take=o=>{ev=Object.entries(o).map(([id,d])=>({...d,id}));loaded=true;render()};
+async function load(){if(token)try{const f=await gh();take(JSON.parse(un64(f.content)));return}catch(e){if(/401/.test(e.message)){token='';mode()}}
+ const x=await fetch('events.json?t='+Date.now(),{cache:'no-store'});if(!x.ok)throw Error(x.status);take(await x.json())}
+let line=Promise.resolve();
+const change=(fn,msg)=>line=line.catch(()=>{}).then(async()=>{for(let i=0;;i++){const f=await gh(),o=JSON.parse(un64(f.content));fn(o);try{await gh({method:'PUT',body:JSON.stringify({message:msg,sha:f.sha,content:b64(JSON.stringify(o,null,1))})});take(o);return}catch(e){if(!/409/.test(e.message)||i>2)throw e}}});
+db={doc:p=>{const id=p.slice(7);return{set:({id:_,...d})=>change(o=>o[id]=d,'Событие: '+d.title),delete:()=>change(o=>{delete o[id]},'Удалено событие')}}};
+function mode(){write=!!token;$('add').hidden=!write;$('kout').hidden=!write}
+$('login').onclick=()=>{$('kerr').textContent='';$('tok').value='';$('key').showModal()};$('kclose').onclick=()=>$('key').close();
+$('kout').onclick=()=>{token='';try{localStorage.removeItem('gh')}catch{}mode();$('key').close()};
+$('kf').onsubmit=async e=>{e.preventDefault();const old=token;token=$('tok').value.trim();try{const f=await gh();try{localStorage.setItem('gh',token)}catch{}take(JSON.parse(un64(f.content)));mode();$('key').close();toast('Теперь можно добавлять события')}catch(x){token=old;$('kerr').textContent=/GitHub 4/.test(x.message)?'Ключ не подошёл. Проверьте, что он выдан для этого репозитория и ещё действует.':'Нет связи с GitHub.'}};
+
+// Поиск: TVmaze (сериалы) + Википедия и Викиданные (всё остальное). Ключи не нужны.
+const J=async(u,again=1)=>{const x=await fetch(u);if(x.status==429&&again){const s=+x.headers.get('retry-after')||3;if(s<=15){await new Promise(r=>setTimeout(r,s*1000));return J(u,0)}}if(!x.ok)throw Error(x.status);return x.json()};
+let miss=false; // какой-то каталог не ответил, список неполный
+const KW=[['tv',/сериал|series|мини-сериал|аниме|anime|sitcom/i],['film',/фильм|film|movie|мультфильм/i],['game',/игр[аы]|game/i],['music',/альбом|album|сингл|single|песня|song/i],['book',/роман|книга|повесть|novel|book|комикс|comic|manga|манга/i]];
+const guess=t=>(KW.map(([k,x])=>[k,t.search(x)]).filter(x=>x[1]>=0).sort((a,b)=>(a[0]=='game'?-1:0)-(b[0]=='game'?-1:0)||a[1]-b[1])[0]||[])[0];
+const text=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
+// Викиданные: точность 11 = день, 10 = месяц, 9 = год. Берём самую точную, из равных самую раннюю.
+function wdate(c){for(const p of['P577','P580','P585','P1191']){let l=(c?.[p]||[]).filter(x=>x.rank!='deprecated'&&x.mainsnak?.datavalue);if(l.some(x=>x.rank=='preferred'))l=l.filter(x=>x.rank=='preferred');
+ const v=l.map(x=>x.mainsnak.datavalue.value).filter(v=>v.precision>=9).sort((a,b)=>Math.min(11,b.precision)-Math.min(11,a.precision)||(a.time<b.time?-1:1))[0];
+ if(v){const d=v.time.slice(1,11);return v.precision>=11?{prec:'day',date:d}:v.precision==10?{prec:'month',date:d.slice(0,7)}:{prec:'year',date:d.slice(0,4)}}}return{prec:'none',date:''}}
+async function wiki(lang,q){const j=await J(`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:q,gsrlimit:10,prop:'pageimages|pageprops|description',piprop:'thumbnail',pithumbsize:500,pilicense:'any',ppprop:'wikibase_item'}));
+ return(j.query?.pages||[]).filter(p=>p.pageprops?.wikibase_item).map(p=>({q:p.pageprops.wikibase_item,i:p.index,title:p.title,img:p.thumbnail?.source||'',desc:p.description||'',link:`https://${lang}.wikipedia.org/wiki/`+encodeURIComponent(p.title.replace(/ /g,'_')),lang}))}
+async function wikis(q){const m=new Map,got=await Promise.allSettled([wiki('ru',q),wiki('en',q)]);if(got.every(x=>x.reason))throw Error('wiki');if(got.some(x=>x.reason))miss=true;for(const l of got.map(x=>x.value||[]))for(const p of l){const o=m.get(p.q);if(!o)m.set(p.q,p);else{o.i=Math.min(o.i,p.i);o.img=p.img||o.img;o.desc+=' '+p.desc}}
+ if(!m.size)return[];const j=await J('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',format:'json',origin:'*',props:'claims|labels|descriptions',languages:'ru|en',ids:[...m.keys()].slice(0,50).join('|')}));
+ return[...m.values()].map(p=>{const w=j.entities?.[p.q]||{},d=wdate(w.claims),desc=(w.descriptions?.ru?.value||'')+' '+(w.descriptions?.en?.value||'')+' '+p.desc,k=guess(desc);
+ return{title:w.labels?.ru?.value||p.title.replace(/ \([^)]*\)$/,''),en:w.labels?.en?.value||'',kind:k,...d,at:null,img:p.img,link:p.link,note:'',where:'',i:p.i,tvm:w.claims?.P8600?.[0]?.mainsnak?.datavalue?.value}}).filter(x=>x.kind||x.prec=='day')}
+async function tv(q){return(await J('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).map(({show:s},i)=>({title:s.name,en:s.name,kind:'tv',prec:s.premiered?'day':'none',date:s.premiered||'',at:null,img:(s.image?.original||s.image?.medium||'').replace(/^http:/,'https:'),link:(s.url||'').replace(/^http:/,'https:'),note:'',where:s.webChannel?.name||s.network?.name||'',i:i+1,tvm:String(s.id),ended:s.status=='Ended'}))}
+const nm=t=>(t||'').toLowerCase().replace(/[^a-zа-яё0-9]/g,'');
+async function search(q){miss=false;const[a,b]=await Promise.allSettled([tv(q),wikis(q)]);if(a.reason||b.reason)miss=true;if(a.status!='fulfilled'&&b.status!='fulfilled')throw Error('net');const T=a.value||[],W=b.value||[],o=[];
+ for(const w of W){const k=T.findIndex(t=>w.kind=='tv'&&(w.tvm?t.tvm==w.tvm:nm(t.title)==nm(w.en)&&t.date.slice(0,4)==w.date.slice(0,4)));if(k>=0){const t=T.splice(k,1)[0];o.push({...t,title:w.title,en:w.en,i:Math.min(t.i,w.i)})}else o.push(w)}
+ o.push(...T);const n=nm(q),sc=e=>(out(e)?100:e.prec=='none'?40:0)-([nm(e.title),nm(e.en)].some(x=>x==n)?30:[nm(e.title),nm(e.en)].some(x=>x.includes(n))?15:0)+e.i;return o.sort((x,y)=>sc(x)-sc(y)).slice(0,12)}
+// У идущего сериала берём ближайшую серию, а не премьеру первого сезона
+async function finish(e){if(e.tvm&&e.kind=='tv'&&!e.ended)try{const s=await J(`https://api.tvmaze.com/shows/${encodeURIComponent(e.tvm)}?embed=nextepisode`),n=s._embedded?.nextepisode;if(n?.airdate){e.date=n.airdate;e.prec='day';if(n.airtime&&n.airstamp)e.at=Date.parse(n.airstamp);if(!(n.season==1&&n.number==1))e.note=`Сезон ${n.season}, серия ${n.number}`}}catch{}
+ const ks=Object.keys(PALS);return{title:e.title,kind:e.kind||'other',prec:e.prec,date:e.date,at:e.at,where:e.where,note:e.note,link:e.link,img:e.img,scene:DEF[e.kind||'other'],pal:ks[Math.random()*ks.length|0]}}
+let found=[],qn=0,qt;
+$('q').oninput=()=>{clearTimeout(qt);const q=$('q').value.trim(),n=++qn;if(q.length<2){$('res').innerHTML='';$('qs').textContent='';return}$('qs').textContent='Ищу…';
+ qt=setTimeout(async()=>{try{const l=await search(q);if(n!=qn)return;found=l;$('qs').textContent=miss?'Один из каталогов сейчас не ответил, список может быть неполным. Если нужного нет, повторите поиск через минуту.':l.length?'Выберите нужное, и оно сразу добавится.':'Ничего не нашлось. Попробуйте название на английском или заполните вручную.';
+ $('res').innerHTML=l.map((e,i)=>`<button data-i="${i}"><span class="th">${art({...e,id:'r'+i,scene:DEF[e.kind||'other']})}${pic(e)}</span><span><strong>${esc(e.title)}</strong>${e.en&&nm(e.en)!=nm(e.title)?`<small>${esc(e.en)}</small>`:''}<small>${[KINDS[e.kind||'other'],dstr(e)].map(esc).join(', ')}</small></span></button>`).join('')}catch{if(n==qn){$('res').innerHTML='';$('qs').textContent='Каталоги не отвечают. Попробуйте ещё раз чуть позже.'}}},600)};
+$('res').onclick=async x=>{const b=x.target.closest('button');if(!b)return;for(const k of $('res').children)k.disabled=true;$('qs').textContent='Добавляю…';try{const e=await finish({...found[b.dataset.i]});await db.doc('events/'+crypto.randomUUID()).set(e);$('find').close();toast('Добавлено: '+e.title)}catch(q){$('qs').textContent=why(q);for(const k of $('res').children)k.disabled=false}};
+$('manual').onclick=()=>{const t=$('q').value.trim();$('find').close();open();$('title').value=t;sync()};$('fclose').onclick=()=>$('find').close();
+mode();load().catch(()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded&&!document.querySelector('dialog[open]'))load().catch(()=>{})});
+}</script></body></html>

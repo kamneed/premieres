@@ -1,0 +1,98 @@
+{
+ "harry-potter": {
+  "title": "Гарри Поттер и философский камень",
+  "kind": "tv",
+  "prec": "day",
+  "date": "2026-12-25",
+  "at": 1798185600000,
+  "where": "HBO и HBO Max",
+  "note": "Первый сезон, 8 серий. В день премьеры выходят две, с 3 января по одной каждое воскресенье, финал 7 февраля.",
+  "link": "https://press.wbd.com/us/media-release/hbo-0/hbo-original-series-harry-potter-and-philosophers-stone-debut-around-world-christmas",
+  "scene": "castle",
+  "pal": "violet"
+ },
+ "neuromancer": {
+  "title": "Нейромант",
+  "kind": "tv",
+  "prec": "day",
+  "date": "2027-01-22",
+  "at": null,
+  "where": "Apple TV",
+  "note": "Экранизация романа Уильяма Гибсона, 10 серий. На старте выходят две, дальше по одной в неделю до 19 марта.",
+  "link": "https://www.apple.com/tv-pr/news/2026/07/apple-tvs-highly-anticipated-cyberpunk-series-neuromancer-hacks-into-san-diego-comic-con-with-first-ever-teaser/",
+  "scene": "city",
+  "pal": "acid"
+ },
+ "metro-2039": {
+  "title": "Metro 2039",
+  "kind": "game",
+  "prec": "day",
+  "date": "2027-02-04",
+  "at": null,
+  "where": "PS5, Xbox Series, PC",
+  "note": "",
+  "link": "https://store.steampowered.com/app/2590240/METRO_2039/",
+  "scene": "tunnel",
+  "pal": "ember"
+ },
+ "ff7-revelation": {
+  "title": "Final Fantasy VII Revelation",
+  "kind": "game",
+  "prec": "day",
+  "date": "2027-04-08",
+  "at": null,
+  "where": "PS5, Switch 2, Xbox Series, PC",
+  "note": "Финал трилогии ремейков.",
+  "link": "https://press.na.square-enix.com/FINAL-FANTASY-VII-REVELATION-RELEASES-APRIL-8-2027-ON-PHYSICAL-AND-DIG",
+  "scene": "peaks",
+  "pal": "ice"
+ },
+ "zelda": {
+  "title": "The Legend of Zelda",
+  "kind": "film",
+  "prec": "day",
+  "date": "2027-04-30",
+  "at": null,
+  "where": "В кино",
+  "note": "Дату уже несколько раз переносили.",
+  "link": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(film)",
+  "scene": "forest",
+  "pal": "moss"
+ },
+ "starfighter": {
+  "title": "Звёздные войны: Звёздный истребитель",
+  "kind": "film",
+  "prec": "day",
+  "date": "2027-05-28",
+  "at": null,
+  "where": "В кино",
+  "note": "Режиссёр Шон Леви, в главной роли Райан Гослинг.",
+  "link": "",
+  "scene": "space",
+  "pal": "gold"
+ },
+ "spider-verse": {
+  "title": "Человек-паук: За пределами вселенных",
+  "kind": "film",
+  "prec": "day",
+  "date": "2027-06-18",
+  "at": null,
+  "where": "В кино",
+  "note": "",
+  "link": "",
+  "scene": "comic",
+  "pal": "cobalt"
+ },
+ "secret-wars": {
+  "title": "Мстители: Секретные войны",
+  "kind": "film",
+  "prec": "day",
+  "date": "2027-12-17",
+  "at": null,
+  "where": "В кино",
+  "note": "",
+  "link": "",
+  "scene": "comic",
+  "pal": "rose"
+ }
+}
