@@ -16,7 +16,7 @@ REMOTE = Path.home() / "pomoshnik/bot/sync_remote.py"
 LIMIT = 30           # больше сеансов за прогон не смотрим
 QUIET = 30 * 60      # об одном сеансе не чаще раза в полчаса
 MON = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
-SHORT = {784: "Aport East", 99: "Есентай", 81: "Aport West", 830: "Арман MART", 831: "Арман Достык", 829: "Арман Asia Park", 839: "Алатау"}
+SHORT = {784: "Aport East", 99: "Есентай", 81: "Aport West", 830: "Арман MART", 831: "Арман Достык", 829: "Арман Asia Park", 839: "Алатау", 825: "Cinemax Dostyk", 140: "Lumiera", 827: "Kinoforum 15", 822: "Chaplin MEGA Park", 837: "Chaplin MEGA Alma-Ata"}
 
 
 def get(url):
@@ -24,27 +24,49 @@ def get(url):
         return json.load(f)
 
 
-rnd = lambda v: int(v + 0.5)  # как Math.round
+rnd = lambda v: int(v + 0.5) if v >= 0 else -int(-v + 0.4999999)  # как Math.round
+mdn = lambda a: sorted(a)[len(a) // 2]
 
 
 def plan(j):
-    """[(ряд, строка из o/#/пробел, {клетка: (id места, номер)})], первый ряд у экрана."""
+    """[(ряд, строка из o/#/пробел, {клетка: (id места, номер)})], первый ряд у экрана. Залы приходят клетками или пикселями, экраном вверх или вниз."""
     r = j.get("result") or {}
     P = (r.get("hall_plan") or {}).get("places") or []
     if not P:
         return None
-    ds, ys, xs = r.get("discounts") or [], sorted({p["y"] for p in P}), sorted({p["x"] for p in P})
-    gaps = [b - a for a, b in zip(xs, xs[1:]) if b - a > .01 * (xs[-1] - xs[0])]
-    u = min(gaps) if gaps else 1
-    W, out = min(80, rnd((xs[-1] - xs[0]) / u) + 1), []
+    ds, ys = r.get("discounts") or [], sorted({p["y"] for p in P})
+    dy, at, top, n = mdn([b - a for a, b in zip(ys, ys[1:])]) if len(ys) > 1 else 1, {}, ys[0], 0
     for y in ys:
-        L, c, ids = [p for p in P if p["y"] == y], [" "] * W, {}
-        for p in L:
-            k = min(W - 1, rnd((p["x"] - xs[0]) / u))
+        if y - top >= dy / 2:
+            n += 1; top = y
+        at[y] = n
+    L = [[] for _ in range(n + 1)]
+    for p in P:
+        L[at[p["y"]]].append(p)
+    for l in L:
+        l.sort(key=lambda p: p["x"])
+    g = [b["x"] - a["x"] for l in L for a, b in zip(l, l[1:]) if b["x"] > a["x"]]
+    u, x0, R = mdn(g) if g else 1, min(p["x"] for p in P), []
+    for l in L:
+        a, k, o = (l[0]["x"] - x0) / u, -1, []
+        f = a - rnd(a)
+        for p in l:
+            k = max(k + 1, rnd((p["x"] - x0) / u - f)); o.append((k, p))
+        R.append(o)
+    W = max(l[-1][0] for l in R) + 1
+    num = [int(m.group()) for l in L if (m := re.match(r"\d+", str(l[0]["row"]).strip()))]
+    flip = sum((b > a) - (b < a) for a, b in zip(num, num[1:])) < 0
+    if flip:
+        R.reverse()
+    out = []
+    for l in R:
+        c, ids = [" "] * W, {}
+        for k0, p in l:
+            k = W - 1 - k0 if flip else k0
             c[k] = "o" if p["status"] == 1 else "#"
             z = [d for d in ds if d["zone_id"] == p["place_type_id"]]
             ids[k] = (f'{p["id"]}:{next((i for i, d in enumerate(z) if "зросл" in d["discount_name"]), 0)}', p["place"])
-        out.append((L[0]["row"], "".join(c), ids))
+        out.append((l[0][1]["row"], "".join(c), ids))
     return out
 
 
@@ -52,8 +74,9 @@ def best(r, imax, n):
     """Лучшая свободная группа из n в любимой зоне: (номер ряда, первая клетка) или None."""
     mids = sorted(((len(x[1]) - len(x[1].lstrip())) + len(x[1].rstrip()) - 1) / 2 for x in r)
     c, t, w, G = mids[len(mids) // 2], (2 / 3 if imax else 1 / 3) * (len(r) - 1), len(r[0][1]) / (4 if n > 4 else 6), []
+    e = min(2, (len(r) - 1) // 2)
     for i, x in enumerate(r):
-        if abs(i - t) > 1.01 or i < 2 or i > len(r) - 3:
+        if abs(i - t) > 1.01 or i < e or i >= len(r) - e:
             continue
         for k in range(len(x[1]) - n + 1):
             d = abs(k + (n - 1) / 2 - c)
