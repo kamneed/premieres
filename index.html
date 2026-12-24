@@ -75,12 +75,12 @@ fieldset{border:0;margin:0;padding:0}
 #hart .bl{filter:blur(28px) brightness(.6);transform:scale(1.15)}
 #hart .ps{inset:28px max(4vw,calc(50% - 580px)) 28px auto;width:auto;height:calc(100% - 56px);aspect-ratio:2/3;border-radius:6px}
 #find .box{padding:20px;display:grid;gap:14px}#find h2{font:800 36px/1 var(--d)}
-#res{display:grid;gap:8px}
-#res button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:8px;border:0;border-radius:6px;background:var(--bg)}
-#res button:hover{background:var(--line)}
-#res .th{position:relative;width:56px;height:80px;border-radius:4px;overflow:hidden;background:var(--line)}
-#res .th *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#res strong{display:block;line-height:1.25}#res small{display:block;font-size:14px;color:var(--soft)}
+#res,#ml{display:grid;gap:8px}
+#res button,#ml button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:8px;border:0;border-radius:6px;background:var(--bg)}
+#res button:hover,#ml button:hover{background:var(--line)}
+#res .th,#ml .th{position:relative;width:56px;height:80px;border-radius:4px;overflow:hidden;background:var(--line)}
+#res .th *,#ml .th *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#res strong,#ml strong{display:block;line-height:1.25}#res small,#ml small{display:block;font-size:14px;color:var(--soft)}
 footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline}
 .x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:28px;line-height:1}.x:hover{background:var(--line)}
 .info h2,.box h2{padding-right:36px}
@@ -92,6 +92,25 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 #inst{position:fixed;z-index:8;left:12px;right:12px;bottom:12px;max-width:460px;margin:auto;padding:14px 52px 14px 14px;display:flex;gap:12px;align-items:center;border-radius:12px;background:var(--ink);color:var(--on);box-shadow:0 8px 30px #0008}#inst img{width:52px;height:52px;border-radius:12px;flex:none}#inst p{margin:2px 0 0;font-size:15px}#inst .btn{margin-top:8px}#inst[hidden]{display:none}
 .card em{position:absolute;top:10px;right:10px;z-index:1;padding:3px 10px;border-radius:6px;background:var(--acc);color:var(--on);font:600 13px/1.5 "Golos Text",system-ui,sans-serif}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--on)}
+/* лента года */
+#year{padding-bottom:36px}#year .sec{margin-bottom:16px}
+#tape{position:relative}#tape>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+#tape button{position:absolute;padding:0;border:0;background:none;text-align:left}
+.tp{position:relative;display:block;flex:none;border-radius:4px;overflow:hidden;background:var(--deep);transition:transform .18s}
+#tape button:hover .tp{transform:translateY(-3px)}
+.tp>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tp.pile{overflow:visible;background:none}.tp.pile .tp{position:absolute;inset:0 0 8px 8px;width:auto;height:auto;opacity:.55}.tp.pile .tp+.tp{inset:8px 8px 0 0;opacity:1}
+.tp.pile b{inset:8px 8px 0 0;width:auto;height:auto;display:grid;place-items:center;border-radius:4px;background:#26060ccc;font:800 30px/1 var(--d)}
+#tape .dt{display:block;margin-top:7px;font:800 22px/1 var(--d);white-space:nowrap}
+#tape .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;height:32px;font:700 16px/16px var(--d);opacity:.9}
+#tape .mo,#tape .gap{position:absolute;font-size:14px;line-height:18px;white-space:nowrap}#tape .mo{font-weight:500}#tape .mo small{display:block;font-size:13px;color:var(--soft)}
+#tape .e,#tape .gap{color:var(--soft);opacity:.85}
+#tape .now{position:absolute;padding:3px 10px;border-radius:6px;background:var(--acc);color:var(--on);font:600 13px/1.5 "Golos Text",system-ui,sans-serif;white-space:nowrap}
+#tape.v button{display:flex;gap:10px;align-items:center;height:48px;left:114px;right:0}#tape.v .dt{margin:0}
+#tape.v .nm{display:block;height:auto;font:500 14px/18px "Golos Text",system-ui,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+#tape.v .mo{left:0;width:76px;text-align:right;font-size:13px;line-height:16px}#tape.v .now{left:0;padding:1px 7px;font-size:12px}
+#tape.v .pile b{font-size:18px}
+#later{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:16px;color:var(--soft);font-size:14px}#later button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-align:left}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);padding:10px 16px;border-radius:8px}
 #toast button{min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline}
 @media(max-width:480px){.w6{display:none}}
@@ -107,6 +126,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <div id="msg" role="status"><h2>Открываем афишу…</h2></div>
 <div id="body" hidden>
 <div class="bar"><div class="chips" id="chips" role="group" aria-label="Тип события"></div></div>
+<section id="year" aria-labelledby="yh" hidden><h2 class="sec" id="yh">Год премьер</h2><div id="tape"></div><div id="later" hidden></div></section>
 <div class="wall" id="wall"></div>
 <section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
 </div></main>
@@ -134,6 +154,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 </form></div></dialog>
 <dialog id="find" aria-labelledby="fh"><button type="button" class="x" aria-label="Закрыть">×</button><div class="box"><h2 id="fh">Что ждём?</h2><label>Название сериала, фильма, игры, книги, альбома<input id="q" type="search" autocomplete="off" enterkeyhint="search"></label><p id="qs" role="status"></p><div id="res"></div><div class="row"><button class="btn q" id="manual">Заполнить вручную</button></div></div></dialog>
 <dialog id="key" aria-labelledby="kh"><button type="button" class="x" aria-label="Закрыть">×</button><form class="box" id="kf" style="padding:20px"><h2 id="kh" style="font:800 36px/1 var(--d)">Вход для редактора</h2><p>Ключ нужен только тем, кто добавляет события. Он хранится в этом браузере и отправляется только в GitHub.</p><label>Ключ GitHub<input id="tok" type="password" autocomplete="off"></label><p id="kerr" role="alert"></p><div class="row"><button class="btn">Войти</button><button class="btn q" type="button" id="kout">Выйти</button></div></form><form class="box" id="tf" style="padding:0 20px 20px" hidden><label>Ключ TMDB для автоматических трейлеров<input id="tmk" type="password" autocomplete="off"></label><p id="terr" role="status"></p><div class="row"><button class="btn q">Сохранить ключ TMDB</button></div></form></dialog>
+<dialog id="mon" aria-labelledby="mh"><button type="button" class="x" aria-label="Закрыть">×</button><div class="box" style="padding:20px;display:grid;gap:14px"><h2 id="mh" style="font:800 36px/1 var(--d)"></h2><div id="ml"></div></div></dialog>
 <dialog id="who" aria-labelledby="wh"><button type="button" class="x" aria-label="Закрыть">×</button><form class="box" id="wf" style="padding:20px"><h2 id="wh" style="font:800 36px/1 var(--d)">Как вас зовут?</h2><p>Имя, реакции и отметки «Жду» и «Посмотрено» увидят все, у кого есть ссылка на сайт. Если вы уже заходили с другого устройства, введите то же имя.</p><label>Имя<input id="wn" maxlength="30" autocomplete="given-name"></label><p id="werr" role="alert"></p><div class="row"><button class="btn">Готово</button></div></form></dialog>
 <div id="inst" role="region" aria-label="Иконка на экран" hidden><img src="icon-192.png" alt=""><div><strong>Добавьте афишу на экран телефона</strong><p id="ihow"></p><button class="btn" id="iadd" hidden>Добавить</button></div><button class="x" id="ino" aria-label="Больше не показывать">×</button></div>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Вернуть</button></div>
@@ -242,12 +263,54 @@ $('wf').onsubmit=async x=>{x.preventDefault();const n=clean($('wn').value),k=ck(
 function tune(){if(!FB.url||document.hidden){es?.close();es=null;return}if(es&&es.readyState!=2)return;es=new EventSource(FB.url+'/.json');es.addEventListener('put',x=>{const{path,data}=JSON.parse(x.data);seat(path,data);if(path=='/')seen=true;redraw();if(path=='/'&&me?.name&&!me.v2)merge().catch(()=>{})});es.addEventListener('patch',x=>{const{path,data}=JSON.parse(x.data);for(const k in data)seat(path+'/'+k,data[k]);redraw()})}
 document.addEventListener('visibilitychange',tune);
 const link=e=>location.origin+location.pathname+'#'+encodeURIComponent(e.id);
+// лента года: месяцы по шкале, постеры раздвигаются, чтобы не закрывать друг друга
+const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],MI=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'],cap=t=>t[0].toUpperCase()+t.slice(1),brief=t=>String(t||'').split(': ').pop();
+let yl=[],yw=0;
+// центры подписей с шагом не меньше step, как можно ближе к своим датам
+function spread(c,step,lo,hi){const g=c.map(x=>[x]),at=k=>{const n=(k.length-1)*step;return Math.max(lo,Math.min(hi-n,k.reduce((a,b)=>a+b,0)/k.length-n/2))};
+ for(let i=0;i<g.length-1;)if(at(g[i])+g[i].length*step>at(g[i+1])+.01){g[i].push(...g.splice(i+1,1)[0]);i=Math.max(0,i-1)}else i++;
+ return g.flatMap(k=>k.map((_,j)=>at(k)+j*step))}
+function tape(){const W=$('tape').clientWidth;if(!W||!yl.length)return;const now=new Date,y0=now.getFullYear(),m0=now.getMonth(),wide=W>=860,far=[],L=[];
+ for(const e of yl){const w=when(e),d=w.exact?w.t:e.prec=='month'&&isFinite(w.end)?new Date(w.end-864e5):null,i=d?(d.getFullYear()-y0)*12+d.getMonth()-m0:99;if(i<0||i>14){far.push(e);continue}
+  const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();L.push({e,i,m:d.getMonth(),pos:i+(w.exact?(d.getDate()-.5)/n:.5),dt:w.exact?d.getDate()+' '+MS[d.getMonth()]:'В '+MI[d.getMonth()]})}
+ L.sort((a,b)=>a.pos-b.pos);const N=Math.max(12,(L.at(-1)?.i??0)+1),M=Array.from({length:N},(_,i)=>{const d=new Date(y0,m0+i,1);return{y:d.getFullYear(),m:d.getMonth(),l:L.filter(x=>x.i==i)}}),room=wide?Math.floor(W/72):99;
+ let V;for(let c=4;c;c--){V=M.flatMap(({l,m},i)=>l.length<=c?l:[...l.slice(0,c-1),{more:l.slice(c-1),i,m,all:c==1,pos:l.slice(c-1).reduce((a,x)=>a+x.pos,0)/(l.length-c+1)}]);if(V.length<=room)break}
+ const T=(now.getDate()-.5)/new Date(y0,m0+1,0).getDate(),gaps=[];M.forEach((x,i)=>{if(x.l.length)return;const g=gaps.at(-1);if(g&&g[1]==i)g[1]++;else gaps.push([i,i+1])});
+ const quiet=gaps.filter(g=>g[1]-g[0]>2),gt=g=>g[1]-g[0]+' '+pl(g[1]-g[0],'месяц','месяца','месяцев')+' без премьер',f=n=>+n.toFixed(1),INK='var(--ink)',SO='var(--soft)',LI='var(--line)',ON='#a8505c';
+ const one=x=>`<span class="tp">${art(x.e)}${pic(x.e)}</span>`,face1=(x,w,h)=>x.more?`<span class="tp pile" style="width:${f(w)}px;height:${f(h)}px">${x.more.slice(0,2).reverse().map(one).join('')}<b>+${x.more.length}</b></span>`:one(x).replace('>',` style="width:${f(w)}px;height:${f(h)}px">`);
+ const top=x=>x.more?(x.all?x.more.length+' '+pl(x.more.length,'премьера','премьеры','премьер'):'Ещё '+x.more.length):x.dt,sub=x=>x.more?'в '+MI[x.m]:brief(x.e.title),attr=x=>x.more?`data-mon="${x.i}" aria-label="Все премьеры в ${MI[x.m]}"`:`data-id="${esc(x.e.id)}" aria-label="${esc(x.e.title+', '+dstr(x.e))}"`;
+ let s='',o='',h='',H;const dot=(x,cx,cy)=>`<circle cx="${f(cx)}" cy="${f(cy)}" r="5" fill="${x.e&&!when(x.e).exact?'var(--bg)':INK}" stroke="${x.e&&!when(x.e).exact?INK:'var(--bg)'}" stroke-width="1.5"/>`;
+ if(wide){const c=W/N,step=Math.min(72,W/Math.max(1,V.length)),w=step-12,ph=w*1.5,ax=ph+132,a0=ax-65,X=V.map(x=>x.pos*c),P=spread(X,step,w/2,W-w/2),D=X.map((x,i)=>x-P[i]),q=X.map(()=>0),t=T*c;H=ax+86;
+  M.forEach((x,i)=>{const e=!x.l.length,b=i&&!x.m;s+=`<path d="M${f(i*c)} ${ax}H${f(i*c+c)}" stroke="${e?LI:ON}" stroke-width="2"${e?' stroke-dasharray="4 4"':''}/><path d="M${f(i*c)} ${ax-(b?8:4)}v${b?16:8}" stroke="${b?SO:LI}"/>`;
+   h+=`<span class="mo${e?' e':''}" style="top:${ax+14}px;width:${f(c)}px;left:${f(i*c)}px;text-align:${i?'center':'left'}">${cap(c<72?MON[x.m].slice(0,3):MON[x.m])}${!i||!x.m?`<small>${x.y}</small>`:''}</span>`});
+  for(let i=1;i<V.length;i++)if(D[i]<=-12&&D[i-1]<=-12&&P[i-1]>X[i]-8)q[i]=q[i-1]+1;for(let i=V.length-2;i>=0;i--)if(D[i]>=12&&D[i+1]>=12&&P[i+1]<X[i]+8)q[i]=q[i+1]+1;
+  const qs=Math.min(14,42/Math.max(1,...q));
+  V.forEach((x,i)=>{const a=f(X[i]),b=f(P[i]),l=f(a0+16+q[i]*qs);s+=`<path d="${Math.abs(D[i])<12?`M${a} ${a0}V${ax-5}`:`M${b} ${a0}C${b} ${l} ${a} ${l} ${a} ${ax-5}`}" fill="none" stroke="${SO}" stroke-width="${x.more?2:1.25}" opacity="${x.more?.95:.7}"/>`;
+   x.more?s+=`<path d="M${f(x.more[0].pos*c)} ${ax}H${f(x.more.at(-1).pos*c+.1)}" stroke="${SO}" stroke-width="6" stroke-linecap="round"/>`:o+=dot(x,X[i],ax);
+   h+=`<button ${attr(x)} style="left:${f(P[i]-w/2)}px;top:0;width:${f(Math.max(w,Math.min(84,(P[i+1]??W+w/2+9)-P[i]-8)))}px">${face1(x,w,ph)}<span class="dt">${top(x)}</span><span class="nm">${esc(sub(x))}</span></button>`});
+  s=`<path d="M${f(t)} ${ax-14}V${t>66?ax+60:ax+8}" stroke="var(--acc)" stroke-width="2"/>`+s;h+=`<span class="now" style="left:${f(Math.max(0,t-62))}px;top:${ax+58}px">Сегодня, ${now.getDate()} ${MS[m0]}</span>`;
+  for(const g of quiet){const m=(g[0]+g[1])/2*c;if((g[1]-g[0])*c>180&&X.every((x,i)=>Math.max(x,P[i])<m-95||Math.min(x,P[i])>m+95))h+=`<span class="gap" style="left:${f(m)}px;top:${ax-34}px;transform:translateX(-50%)">${gt(g)}</span>`}
+ }else{const ax=88,A=ax+13,hs=M.map((_,i)=>quiet.some(g=>i>=g[0]&&i<g[1])?32:56),k=Math.max(1,V.length*50/hs.reduce((a,b)=>a+b)),O=[0];hs.forEach(x=>O.push(O.at(-1)+x*k));H=O[N];const at=p=>{const i=Math.min(N-1,Math.floor(p));return O[i]+(p-i)*(O[i+1]-O[i])},Y=V.map(x=>at(x.pos)),P=spread(Y,50,24,H-24),t=at(T),g=[];
+  Y.forEach((y,i)=>{if(i&&y-Y[i-1]<30)g.at(-1).push(i);else g.push([i])});
+  for(const a of g){const i=a[0],j=a.at(-1);s+=j>i?`<path d="M${ax} ${f(Y[i]-5)}C${A} ${f(Y[i]-5)} ${A} ${f(P[i]-22)} 112 ${f(P[i]-22)}V${f(P[j]+22)}C${A} ${f(P[j]+22)} ${A} ${f(Y[j]+5)} ${ax} ${f(Y[j]+5)}Z" fill="${LI}" opacity=".32"/>`:`<path d="M112 ${f(P[i])}C${A} ${f(P[i])} ${A} ${f(Y[i])} ${ax} ${f(Y[i])}" fill="none" stroke="${SO}" stroke-width="1.25" opacity=".7"/>`}
+  s+=`<path d="M56 ${f(t)}H96" stroke="var(--acc)" stroke-width="2"/>`;h+=`<span class="now" style="top:${f(Math.max(0,t-10))}px">Сегодня</span>`;
+  M.forEach((x,i)=>{const e=!x.l.length,b=i&&!x.m;s+=`<path d="M${ax} ${f(O[i])}V${f(O[i+1])}" stroke="${e?LI:ON}" stroke-width="2"${e?' stroke-dasharray="4 4"':''}/><path d="M${ax-(b?10:4)} ${f(O[i])}H${ax+4}" stroke="${b?SO:LI}"/>`;
+   h+=`<span class="mo${e?' e':''}" style="top:${f(i?Math.max(O[i]+(b?10:6),i==1?t+13:0):t<28?Math.max(0,t-10)+22:0)}px">${cap(MON[x.m])}${b?`<small>${x.y}</small>`:''}</span>`});
+  V.forEach((x,i)=>{x.more?s+=`<path d="M${ax} ${f(at(x.more[0].pos))}V${f(at(x.more.at(-1).pos)+.1)}" stroke="${SO}" stroke-width="6" stroke-linecap="round"/>`:o+=dot(x,ax,Y[i]);h+=`<button ${attr(x)} style="top:${f(P[i]-24)}px">${face1(x,30,45)}<span><span class="dt">${top(x)}</span><span class="nm">${esc(sub(x))}</span></span></button>`});
+  for(const q of quiet){const m=(O[q[0]]+O[q[1]])/2;if(P.every(p=>Math.abs(p-m)>36))h+=`<span class="gap" style="left:114px;top:${f(m-9)}px">${gt(q)}</span>`}}
+ $('tape').className=wide?'':'v';$('tape').style.height=f(H)+'px';$('tape').innerHTML=`<svg width="${W}" height="${f(H)}" aria-hidden="true">${s}${o}</svg>${h}`;
+ $('later').hidden=!far.length;$('later').innerHTML=far.length?'Позже или без точной даты: '+far.map(e=>`<button data-id="${esc(e.id)}">${esc(e.title)}${isFinite(when(e).end??0)?', '+esc(dstr(e)):''}</button>`).join(''):'';
+ tape.of=i=>M[i]}
+new ResizeObserver(()=>{const w=$('tape').clientWidth;if(w&&w!=yw){yw=w;tape()}}).observe($('tape'));
+$('year').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.id)return show(b.dataset.id);const m=tape.of(+b.dataset.mon);$('mh').textContent=cap(MON[m.m])+' '+m.y;$('ml').innerHTML=m.l.map(({e})=>`<button data-id="${esc(e.id)}"><span class="th">${art(e)}${pic(e)}</span><span><strong>${esc(e.title)}</strong><small>${KINDS[kind(e)]}, ${esc(dstr(e))}</small></span></button>`).join('');$('mon').showModal()};
+$('ml').onclick=x=>{const b=x.target.closest('button');if(b){$('mon').close();show(b.dataset.id)}};
 function render(){if(!loaded)return;today=new Date().toDateString();$('msg').hidden=ev.length>0;$('body').hidden=!ev.length;
  if(!ev.length)say('Афиша пока пустая','Добавьте первую премьеру: понадобятся название и дата, а постер нарисуется сам.');
  const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old=s.filter(out).reverse();const f=e=>filt=='all'||(filt[0]=='_'?mark(e)==filt[1]:kind(e)==filt);if(!ev.some(f))filt='all';
  lead=up.find(e=>when(e).exact&&(when(e).t>Date.now()||diff(when(e).t)==0))||null;
  $('chips').innerHTML=[['all','Все'],...Object.entries(KINDS).filter(([k])=>ev.some(e=>kind(e)==k)),...[['_w','Я жду'],['_d','Уже видели']].filter(([k])=>ev.some(e=>mark(e)==k[1])).map(([k,v])=>[k,v+': '+ev.filter(e=>mark(e)==k[1]).length])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==filt}">${v}</button>`).join('');
  $('wall').innerHTML=up.filter(f).map(card).join('')||(filt=='_d'?'':'<p>Здесь пока нет будущих премьер.</p>');$('pwall').innerHTML=old.filter(f).map(card).join('');$('past').hidden=!old.some(f);
+ yl=up.filter(f);$('year').hidden=!yl.length;tape();
  $('hero').hidden=!lead;if(lead){$('htitle').textContent=lead.title;$('hmeta').textContent=[KINDS[kind(lead)],dstr(lead,1),lead.where].filter(Boolean).join(', ');hart();tick()}}
 function hart(){const h=$('hero');if(lead&&h.clientHeight)$('hart').innerHTML=art(lead,Math.max(240,Math.round(400*h.clientWidth/h.clientHeight)))+pic(lead,'bl')+pic(lead,'ps')}
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('hero').clientWidth;if(w!=lw){lw=w;hart()}});ro.observe($('hero'));
@@ -295,7 +358,7 @@ $('vme').onclick=async x=>{const b=x.target.closest('button');if(!b)return;const
 // Ссылка вида …/premieres/#harry-potter сразу открывает карточку
 const jump=()=>{let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}if(!id||!loaded)return;if(ev.some(e=>e.id==id)){for(const d of document.querySelectorAll('dialog[open]'))if(d.id=='ed'||d.id=='find')return;show(id)}else{history.replaceState(null,'',location.pathname);toast('Этого события в афише уже нет')}};
 addEventListener('hashchange',jump);
-for(const i of['view','find','key','who'])$(i).addEventListener('click',e=>{if(e.target==$(i))$(i).close()});
+for(const i of['view','find','key','who','mon'])$(i).addEventListener('click',e=>{if(e.target==$(i))$(i).close()});
 let forCover=null; // id карточки, если ищем только обложку
 const seek=(id,t)=>{forCover=id;$('fh').textContent=id?'Обложка для карточки':'Что ждём?';$('manual').hidden=!!id;$('q').value=t;$('res').innerHTML='';$('find').showModal();$('q').focus();$('q').oninput()};
 $('add').onclick=()=>seek(null,'');$('cover').onclick=()=>{$('view').close();seek(cur.id,cur.title)};$('edit').onclick=()=>{$('view').close();open(cur)};$('hmore').onclick=()=>show(lead.id);
