@@ -81,7 +81,9 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);padding:10px 16px;border-radius:8px}
 #toast button{min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline}
 @media(max-width:480px){.w6{display:none}}
-@media(max-width:680px){#hart .ps{display:none}#hart .bl{filter:none;transform:none}.two{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.two>.card{width:180px}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card b{font-size:60px}.card b.w{font-size:32px}.card strong{font-size:22px}.card>span{padding:11px}}
+@media(min-width:901px){#hart:has(.ps)+.in>*{max-width:55%}}
+@media(max-width:900px){#hart .ps{display:none}#hart .bl{filter:none;transform:none}}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.two>.card{width:180px}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card b{font-size:60px}.card b.w{font-size:32px}.card strong{font-size:22px}.card>span{padding:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="in"><h1>Ждём премьеры</h1><button class="btn" id="add" hidden>Добавить<span class="w6"> событие</span></button></div></header>
@@ -94,7 +96,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
 </div></main>
 <footer><div class="in">Даты премьер переносят, а в разных странах они могут отличаться. Время показано по вашему часовому поясу. Данные и обложки: TVmaze, Википедия, Викиданные. <button id="login">Вход для редактора</button></div></footer>
-<dialog id="view" aria-labelledby="vtitle"><div class="two"><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button><button class="btn q" id="vclose">Закрыть</button></div></div></div></dialog>
+<dialog id="view" aria-labelledby="vtitle"><div class="two"><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vabout"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button><button class="btn q" id="vclose">Закрыть</button></div></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><div class="two"><div class="card" id="prev"></div><form id="f" novalidate>
 <h2 id="edh">Новое событие</h2>
 <label>Название<input id="title" maxlength="90" autocomplete="off"></label>
@@ -108,6 +110,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <label>Обложка<input id="img" type="url" maxlength="600" placeholder="https://, иначе будет рисунок"></label>
 <fieldset><legend>Рисунок</legend><div class="pick" id="scenes"></div></fieldset>
 <fieldset><legend>Цвета</legend><div class="pick" id="pals"></div></fieldset>
+<label>Описание<textarea id="about" maxlength="1500" style="min-height:130px"></textarea></label>
 <label>Заметка<textarea id="note" maxlength="600"></textarea></label>
 <label>Ссылка<input id="link" type="url" maxlength="400" placeholder="https://"></label>
 <p id="err" role="alert" hidden></p>
@@ -188,20 +191,20 @@ function tick(){if(loaded&&today&&today!=new Date().toDateString())return render
 setInterval(tick,1000);
 function say(h,p){$('msg').innerHTML=`<h2>${h}</h2><p>${p}</p>`;$('msg').hidden=false}
 function toast(t,u){$('tt').textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
-function show(id){const e=ev.find(x=>x.id==id);if(!e)return;cur=e;$('vcard').innerHTML=face(e);$('vtitle').textContent=e.title;$('vdate').textContent=[dstr(e,1),e.where].filter(Boolean).join('\n');$('vnote').textContent=e.note||'';$('vnote').hidden=!e.note;
+function show(id){const e=ev.find(x=>x.id==id);if(!e)return;cur=e;$('vcard').innerHTML=face(e);$('vtitle').textContent=e.title;$('vdate').textContent=[dstr(e,1),e.where].filter(Boolean).join('\n');$('vabout').textContent=e.about||'';$('vabout').hidden=!e.about;$('vnote').textContent=e.note||'';$('vnote').hidden=!e.note;
  const w=when(e);let l='';if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
  if(w.exact&&!out(e)){const z=n=>String(n).padStart(2,'0'),D=t=>`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}`,I=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),n=new Date(w.t);n.setDate(n.getDate()+1);
  l+=`<a class="btn q" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.title)}&amp;dates=${e.at!=null?I(e.at)+'/'+I(e.at+36e5):D(w.t)+'/'+D(n)}">В Google Календарь</a>`}
  $('vlinks').innerHTML=l;$('cover').hidden=$('edit').hidden=$('del').hidden=!write;if(!$('view').open)$('view').showModal()}
-const F=['title','kind','prec','day','time','month','year','where','note','link','img'];
-function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,note:v.note,link:v.link,img:v.img,scene:st.scene,pal:st.pal};
+const F=['title','kind','prec','day','time','month','year','where','about','note','link','img'];
+function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,about:v.about,note:v.note,link:v.link,img:v.img,scene:st.scene,pal:st.pal};
  if(v.prec=='day'){e.date=v.day;if(v.day&&v.time)e.at=+new Date(v.day+'T'+v.time)}else if(v.prec=='month')e.date=v.year+'-'+v.month;else if(v.prec=='year')e.date=v.year;return e}
 function sync(){const p=$('prec').value;$('Lday').hidden=$('Ltime').hidden=p!='day';$('Lmonth').hidden=p!='month';$('Lyear').hidden=p!='month'&&p!='year';const e={id:edId,...read()};$('prev').innerHTML=face(e);
  for(const[i,k]of[['scenes','scene'],['pals','pal']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v==st[k])}
 function thumbs(){$('scenes').innerHTML=Object.keys(SC).map(k=>`<button type="button" data-v="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${art({id:'x',title:k,scene:k,pal:st.pal})}</button>`).join('')}
 function open(e,s){const z=n=>String(n).padStart(2,'0'),now=new Date,ks=Object.keys(PALS);edId=e?.id||crypto.randomUUID();st=s?.st||{isNew:!e,scene:e?scene(e):DEF.tv,pal:e&&own(PALS,e.pal)?e.pal:ks[Math.random()*ks.length|0],touched:!!e};if(s)edId=s.id;
- let v={title:'',kind:'tv',prec:'day',day:'',time:'',month:z(now.getMonth()+1),year:now.getFullYear(),where:'',note:'',link:'',img:''};
- if(e){for(const k of['title','where','note','link','img'])v[k]=e[k]||'';v.kind=kind(e);v.prec=['day','month','year'].includes(e.prec)?e.prec:'none';const d=String(e.date||'').split('-');if(e.prec=='day'){v.day=e.date;if(e.at!=null){const t=new Date(e.at);v.day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;v.time=z(t.getHours())+':'+z(t.getMinutes())}}if(e.prec=='month'){v.year=d[0];v.month=d[1]}if(e.prec=='year')v.year=d[0]}
+ let v={title:'',kind:'tv',prec:'day',day:'',time:'',month:z(now.getMonth()+1),year:now.getFullYear(),where:'',about:'',note:'',link:'',img:''};
+ if(e){for(const k of['title','where','about','note','link','img'])v[k]=e[k]||'';v.kind=kind(e);v.prec=['day','month','year'].includes(e.prec)?e.prec:'none';const d=String(e.date||'').split('-');if(e.prec=='day'){v.day=e.date;if(e.at!=null){const t=new Date(e.at);v.day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;v.time=z(t.getHours())+':'+z(t.getMinutes())}}if(e.prec=='month'){v.year=d[0];v.month=d[1]}if(e.prec=='year')v.year=d[0]}
  if(s)v=s.v;for(const k of F)$(k).value=v[k];$('edh').textContent=st.isNew?'Новое событие':'Изменить событие';$('err').hidden=true;thumbs();sync();if(!$('ed').open)$('ed').showModal();$('title').focus()}
 $('kind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('month').innerHTML=MON.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
 $('pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" data-v="${k}" title="${PN[k]}" aria-label="${PN[k]}" style="background:linear-gradient(90deg,${p[0]} 25%,${p[1]} 25% 50%,${p[3]} 50% 75%,${p[4]} 75%)"></button>`).join('');
@@ -251,19 +254,22 @@ function wdate(c){for(const p of['P577','P580','P585','P1191']){let l=(c?.[p]||[
  const v=l.map(x=>x.mainsnak.datavalue.value).filter(v=>v.precision>=9).sort((a,b)=>Math.min(11,b.precision)-Math.min(11,a.precision)||(a.time<b.time?-1:1))[0];
  if(v){const d=v.time.slice(1,11);return v.precision>=11?{prec:'day',date:d}:v.precision==10?{prec:'month',date:d.slice(0,7)}:{prec:'year',date:d.slice(0,4)}}}return{prec:'none',date:''}}
 async function wiki(lang,q){const j=await J(`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:q,gsrlimit:10,prop:'pageimages|pageprops|description',piprop:'thumbnail',pithumbsize:500,pilicense:'any',ppprop:'wikibase_item'}));
- return(j.query?.pages||[]).filter(p=>p.pageprops?.wikibase_item).map(p=>({q:p.pageprops.wikibase_item,i:p.index,title:p.title,img:p.thumbnail?.source||'',desc:p.description||'',link:`https://${lang}.wikipedia.org/wiki/`+encodeURIComponent(p.title.replace(/ /g,'_')),lang}))}
-async function wikis(q){const m=new Map,got=await Promise.allSettled([wiki('ru',q),wiki('en',q)]);if(got.every(x=>x.reason))throw Error('wiki');if(got.some(x=>x.reason))miss=true;for(const l of got.map(x=>x.value||[]))for(const p of l){const o=m.get(p.q);if(!o)m.set(p.q,p);else{o.i=Math.min(o.i,p.i);o.img=p.img||o.img;o.desc+=' '+p.desc}}
+ return(j.query?.pages||[]).filter(p=>p.pageprops?.wikibase_item).map(p=>({q:p.pageprops.wikibase_item,i:p.index,title:p.title,img:p.thumbnail?.source||'',desc:p.description||'',link:`https://${lang}.wikipedia.org/wiki/`+encodeURIComponent(p.title.replace(/ /g,'_')),wt:{[lang]:p.title}}))}
+async function wikis(q){const m=new Map,got=await Promise.allSettled([wiki('ru',q),wiki('en',q)]);if(got.every(x=>x.reason))throw Error('wiki');if(got.some(x=>x.reason))miss=true;for(const l of got.map(x=>x.value||[]))for(const p of l){const o=m.get(p.q);if(!o)m.set(p.q,p);else{Object.assign(o.wt,p.wt);o.i=Math.min(o.i,p.i);o.img=p.img||o.img;o.desc+=' '+p.desc}}
  if(!m.size)return[];const j=await J('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',format:'json',origin:'*',props:'claims|labels|descriptions',languages:'ru|en',ids:[...m.keys()].slice(0,50).join('|')}));
  return[...m.values()].map(p=>{const w=j.entities?.[p.q]||{},d=wdate(w.claims),desc=(w.descriptions?.ru?.value||'')+' '+(w.descriptions?.en?.value||'')+' '+p.desc,k=guess(desc);
- return{title:w.labels?.ru?.value||p.title.replace(/ \([^)]*\)$/,''),en:w.labels?.en?.value||'',kind:k,...d,at:null,img:p.img,link:p.link,note:'',where:'',i:p.i,tvm:w.claims?.P8600?.[0]?.mainsnak?.datavalue?.value}}).filter(x=>x.kind||x.prec=='day')}
-async function tv(q){return(await J('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).map(({show:s},i)=>({title:s.name,en:s.name,kind:'tv',prec:s.premiered?'day':'none',date:s.premiered||'',at:null,img:(s.image?.original||s.image?.medium||'').replace(/^http:/,'https:'),link:(s.url||'').replace(/^http:/,'https:'),note:'',where:s.webChannel?.name||s.network?.name||'',i:i+1,tvm:String(s.id),ended:s.status=='Ended'}))}
+ return{title:w.labels?.ru?.value||p.title.replace(/ \([^)]*\)$/,''),en:w.labels?.en?.value||'',kind:k,...d,at:null,img:p.img,link:p.link,note:'',where:'',i:p.i,wt:p.wt,tvm:w.claims?.P8600?.[0]?.mainsnak?.datavalue?.value}}).filter(x=>x.kind||x.prec=='day')}
+async function tv(q){return(await J('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).map(({show:s},i)=>({title:s.name,en:s.name,kind:'tv',prec:s.premiered?'day':'none',date:s.premiered||'',at:null,img:(s.image?.original||s.image?.medium||'').replace(/^http:/,'https:'),link:(s.url||'').replace(/^http:/,'https:'),note:'',where:s.webChannel?.name||s.network?.name||'',i:i+1,sum:s.summary,tvm:String(s.id),ended:s.status=='Ended'}))}
 const nm=t=>(t||'').toLowerCase().replace(/[^a-zа-яё0-9]/g,'');
 async function search(q){miss=false;const[a,b]=await Promise.allSettled([tv(q),wikis(q)]);if(a.reason||b.reason)miss=true;if(a.status!='fulfilled'&&b.status!='fulfilled')throw Error('net');const T=a.value||[],W=b.value||[],o=[];
- for(const w of W){const k=T.findIndex(t=>w.kind=='tv'&&(w.tvm?t.tvm==w.tvm:nm(t.title)==nm(w.en)&&t.date.slice(0,4)==w.date.slice(0,4)));if(k>=0){const t=T.splice(k,1)[0];o.push({...t,title:w.title,en:w.en,i:Math.min(t.i,w.i)})}else o.push(w)}
+ for(const w of W){const k=T.findIndex(t=>w.kind=='tv'&&(w.tvm?t.tvm==w.tvm:nm(t.title)==nm(w.en)&&t.date.slice(0,4)==w.date.slice(0,4)));if(k>=0){const t=T.splice(k,1)[0];o.push({...t,title:w.title,en:w.en,wt:w.wt,i:Math.min(t.i,w.i)})}else o.push(w)}
  o.push(...T);const n=nm(q),sc=e=>(out(e)?100:e.prec=='none'?40:0)-([nm(e.title),nm(e.en)].some(x=>x==n)?30:[nm(e.title),nm(e.en)].some(x=>x.includes(n))?15:0)+e.i;return o.sort((x,y)=>sc(x)-sc(y)).slice(0,12)}
+// Описание: первый абзац русской Википедии, иначе английской, иначе TVmaze. Режем по концу предложения.
+const tidy=t=>{t=(t||'').normalize('NFD').replace(/\u0301/g,'').normalize('NFC').split('\n')[0].replace(/ ?\((?:англ|яп|фр|нем|кор|исп|итал?|кит)\.[^)]*\)/g,'').replace(/\s+/g,' ').trim();if(t.length<=600)return t;const c=t.slice(0,600),m=[...c.matchAll(/[а-яёa-z»")\d]{2}[.!?](?= [A-ZА-ЯЁ«"])/g)].pop();return m&&m.index>150?c.slice(0,m.index+m[0].length):c.replace(/\s\S*$/,'')+'…'};
+async function describe(e){for(const l of['ru','en'])if(e.wt?.[l])try{const j=await J(`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',prop:'extracts',exintro:1,explaintext:1,redirects:1,titles:e.wt[l]})),t=tidy(j.query?.pages?.[0]?.extract);if(t.length>40)return t}catch{}return tidy(text(e.sum))}
 // У идущего сериала берём ближайшую серию, а не премьеру первого сезона
 async function finish(e){if(e.tvm&&e.kind=='tv'&&!e.ended)try{const s=await J(`https://api.tvmaze.com/shows/${encodeURIComponent(e.tvm)}?embed=nextepisode`),n=s._embedded?.nextepisode;if(n?.airdate){e.date=n.airdate;e.prec='day';if(n.airtime&&n.airstamp)e.at=Date.parse(n.airstamp);if(!(n.season==1&&n.number==1))e.note=`Сезон ${n.season}, серия ${n.number}`}}catch{}
- const ks=Object.keys(PALS);return{title:e.title,kind:e.kind||'other',prec:e.prec,date:e.date,at:e.at,where:e.where,note:e.note,link:e.link,img:e.img,scene:DEF[e.kind||'other'],pal:ks[Math.random()*ks.length|0]}}
+ const ks=Object.keys(PALS);return{title:e.title,kind:e.kind||'other',prec:e.prec,date:e.date,at:e.at,where:e.where,about:await describe(e),note:e.note,link:e.link,img:e.img,scene:DEF[e.kind||'other'],pal:ks[Math.random()*ks.length|0]}}
 let found=[],qn=0,qt;
 $('q').oninput=()=>{clearTimeout(qt);const q=$('q').value.trim(),n=++qn;if(q.length<2){$('res').innerHTML='';$('qs').textContent='';return}$('qs').textContent='Ищу…';
  qt=setTimeout(async()=>{try{let l=await search(q);if(n!=qn)return;if(forCover)l=l.filter(e=>e.img);found=l;$('qs').textContent=miss?'Один из каталогов сейчас не ответил, список может быть неполным. Если нужного нет, повторите поиск через минуту.':l.length?(forCover?'Выберите картинку. Название и дата карточки не изменятся.':'Выберите нужное, и оно сразу добавится.'):'Ничего не нашлось. Попробуйте название на английском или заполните вручную.';

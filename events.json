@@ -10,7 +10,8 @@
   "link": "https://press.wbd.com/us/media-release/hbo-0/hbo-original-series-harry-potter-and-philosophers-stone-debut-around-world-christmas",
   "scene": "castle",
   "pal": "violet",
-  "img": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg"
+  "img": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
+  "about": "Новая экранизация книг Джоан Роулинг, на каждую книгу отводится один сезон. Гарри играет Доминик Маклафлин, Рона Аластер Стаут, Гермиону Арабелла Стэнтон, Дамблдора Джон Литгоу, Снегга Паапа Эссьеду, Хагрида Ник Фрост. Шоураннер Франческа Гардинер, режиссёр Марк Майлод."
  },
  "neuromancer": {
   "title": "Нейромант",
@@ -23,7 +24,8 @@
   "link": "https://www.apple.com/tv-pr/news/2026/07/apple-tvs-highly-anticipated-cyberpunk-series-neuromancer-hacks-into-san-diego-comic-con-with-first-ever-teaser/",
   "scene": "city",
   "pal": "acid",
-  "img": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584736.jpg"
+  "img": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584736.jpg",
+  "about": "Киберпанк-сериал по роману Уильяма Гибсона 1984 года, сам Гибсон выступает исполнительным продюсером. Создатели Грэм Роланд и Джей Ди Диллард, в главных ролях Каллум Тёрнер и Бриана Миддлтон."
  },
  "metro-2039": {
   "title": "Metro 2039",
@@ -36,7 +38,8 @@
   "link": "https://store.steampowered.com/app/2590240/METRO_2039/",
   "scene": "tunnel",
   "pal": "ember",
-  "img": "https://upload.wikimedia.org/wikipedia/ru/0/09/Metro_2039_cover_art.jpg"
+  "img": "https://upload.wikimedia.org/wikipedia/ru/0/09/Metro_2039_cover_art.jpg",
+  "about": "Шутер от первого лица от студии 4A Games, продолжение Metro Exodus (2019)."
  },
  "ff7-revelation": {
   "title": "Final Fantasy VII Revelation",
@@ -49,7 +52,8 @@
   "link": "https://press.na.square-enix.com/FINAL-FANTASY-VII-REVELATION-RELEASES-APRIL-8-2027-ON-PHYSICAL-AND-DIG",
   "scene": "peaks",
   "pal": "ice",
-  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/c/c6/FFVIIRevelation.jpg/500px-FFVIIRevelation.jpg"
+  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/c/c6/FFVIIRevelation.jpg/500px-FFVIIRevelation.jpg",
+  "about": "Ролевой экшен, завершающий трилогию ремейков Final Fantasy VII. Действие начинается сразу после Rebirth: наёмник Клауд Страйф и его спутники готовятся к последней схватке с Сефиротом, чтобы спасти планету от Метеора."
  },
  "starfighter": {
   "title": "Звёздные войны: Звёздный истребитель",
@@ -62,7 +66,8 @@
   "link": "",
   "scene": "space",
   "pal": "gold",
-  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/4/46/%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D0%BD%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_%D0%A1%D1%82%D0%B0%D1%80%D1%84%D0%B0%D0%B9%D1%82%D0%B5%D1%80.jpg/500px-%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D0%BD%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_%D0%A1%D1%82%D0%B0%D1%80%D1%84%D0%B0%D0%B9%D1%82%D0%B5%D1%80.jpg"
+  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/4/46/%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D0%BD%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_%D0%A1%D1%82%D0%B0%D1%80%D1%84%D0%B0%D0%B9%D1%82%D0%B5%D1%80.jpg/500px-%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D0%BD%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B_-_%D0%A1%D1%82%D0%B0%D1%80%D1%84%D0%B0%D0%B9%D1%82%D0%B5%D1%80.jpg",
+  "about": "Самостоятельная история во вселенной «Звёздных войн», через пять лет после «Скайуокер. Восход». Райан Гослинг играет пилота Кейда Оберона, которого прошлое втягивает в опасное приключение. Также снимались Мэтт Смит, Миа Гот и Эми Адамс."
  },
  "spider-verse": {
   "title": "Человек-паук: За пределами вселенных",
@@ -74,7 +79,9 @@
   "note": "",
   "link": "",
   "scene": "comic",
-  "pal": "cobalt"
+  "pal": "cobalt",
+  "about": "Финал анимационной трилогии о Майлзе Моралесе. Действие продолжается сразу после «Паутины вселенных»: Майлз застрял в чужой вселенной и пытается вернуться домой, чтобы спасти семью. Режиссёры Боб Персичетти и Джастин К. Томпсон.",
+  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/6/64/Spider-Man_Beyond_the_Spider-Verse.jpg/500px-Spider-Man_Beyond_the_Spider-Verse.jpg"
  },
  "secret-wars": {
   "title": "Мстители: Секретные войны",
@@ -86,7 +93,9 @@
   "note": "",
   "link": "",
   "scene": "comic",
-  "pal": "rose"
+  "pal": "rose",
+  "about": "Продолжение «Мстителей: Судный день» и финал Шестой фазы и всей «Саги Мультивселенной» Marvel. Режиссёры Энтони и Джо Руссо, в актёрском составе Роберт Дауни-младший, Крис Эванс, Педро Паскаль и Том Холланд.",
+  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/500px-Avengers_Secret_Wars_logo.jpg"
  },
  "7f5ccc32-8a5a-4437-9aab-4e5964738829": {
   "title": "Легенда о Зельде",
@@ -99,6 +108,7 @@
   "link": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(film)",
   "img": "https://upload.wikimedia.org/wikipedia/en/d/d5/The_Legend_of_Zelda_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "scene": "comic",
-  "pal": "moss"
+  "pal": "moss",
+  "about": "Фэнтезийное приключение по серии игр Nintendo. Режиссёр Уэс Болл, среди продюсеров создатель «Зельды» Сигэру Миямото. В ролях Бо Брэгасон, Бенджамин Эван Эйнсворт и Сэм Нилл."
  }
 }
