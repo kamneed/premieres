@@ -5,7 +5,7 @@
 ## Сейчас
 
 ## Ждёт Адиля
-1. Открыть новый сайт на своём айфоне: удобно ли. Кинотеатры Адиль уже выбрал сам: Lumiera, Chaplin MEGA Park, Chaplin MEGA Alma-Ata, Cinemax Dostyk, Kinoforum 15, Есентай. [глянуть]
+1. Открыть новый сайт на своём айфоне: удобно ли. Кинотеатры Адиль уже выбрал сам: Aport East, Lumiera, Chaplin MEGA Park, Chaplin MEGA Alma-Ata, Cinemax Dostyk, Kinoforum 15, Есентай. [глянуть]
 7. Первая покупка билета через сайт: открылись ли нужные места и прошла ли оплата на kino.kz. [событие]
 
 ## На потом
