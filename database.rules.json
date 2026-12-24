@@ -25,6 +25,12 @@
       }
     },
     "kino": {
+      "off": {
+        "$movie": {
+          ".write": "auth != null && root.child('people').child(auth.uid).exists()",
+          ".validate": "$movie.matches(/^[0-9]+$/) && $movie.length <= 8 && newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        }
+      },
       "fav": {
         ".write": "auth != null && root.child('people').child(auth.uid).exists()",
         "$cinema": {
