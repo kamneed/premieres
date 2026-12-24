@@ -78,6 +78,10 @@ fieldset{border:0;margin:0;padding:0}
 #res .th *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #res strong{display:block;line-height:1.25}#res small{display:block;font-size:14px;color:var(--soft)}
 footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline}
+.x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:28px;line-height:1}.x:hover{background:var(--line)}
+.info h2,.box h2{padding-right:36px}
+#player{grid-column:1/-1;margin-top:34px;aspect-ratio:16/9;background:#000}#player iframe{display:block;width:100%;height:100%;border:0}
+#vprev{color:var(--acc)}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);padding:10px 16px;border-radius:8px}
 #toast button{min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline}
 @media(max-width:480px){.w6{display:none}}
@@ -96,7 +100,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
 </div></main>
 <footer><div class="in">Даты премьер переносят, а в разных странах они могут отличаться. Время показано по вашему часовому поясу. Данные и обложки: TVmaze, Википедия, Викиданные. <button id="login">Вход для редактора</button></div></footer>
-<dialog id="view" aria-labelledby="vtitle"><div class="two"><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vabout"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button><button class="btn q" id="vclose">Закрыть</button></div></div></div></dialog>
+<dialog id="view" aria-labelledby="vtitle"><button type="button" class="x" aria-label="Закрыть">×</button><div class="two"><div id="player" hidden></div><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vprev"></p><p id="vabout"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn q" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button></div></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><div class="two"><div class="card" id="prev"></div><form id="f" novalidate>
 <h2 id="edh">Новое событие</h2>
 <label>Название<input id="title" maxlength="90" autocomplete="off"></label>
@@ -107,6 +111,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <label class="h" id="Lmonth">Месяц<select id="month"></select></label>
 <label class="h" id="Lyear">Год<input id="year" type="number" inputmode="numeric" min="2000" max="2100"></label>
 <label>Где смотреть или играть<input id="where" maxlength="80" placeholder="HBO Max, кино, PS5…"></label>
+<label>Трейлер<input id="tr" type="url" maxlength="300" placeholder="Ссылка YouTube, иначе найдётся сам"></label>
 <label>Обложка<input id="img" type="url" maxlength="600" placeholder="https://, иначе будет рисунок"></label>
 <fieldset><legend>Рисунок</legend><div class="pick" id="scenes"></div></fieldset>
 <fieldset><legend>Цвета</legend><div class="pick" id="pals"></div></fieldset>
@@ -116,8 +121,8 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <p id="err" role="alert" hidden></p>
 <div class="row"><button class="btn" id="save">Сохранить</button><button class="btn q" type="button" id="cancel">Отмена</button></div>
 </form></div></dialog>
-<dialog id="find" aria-labelledby="fh"><div class="box"><h2 id="fh">Что ждём?</h2><label>Название сериала, фильма, игры, книги, альбома<input id="q" type="search" autocomplete="off" enterkeyhint="search"></label><p id="qs" role="status"></p><div id="res"></div><div class="row"><button class="btn q" id="manual">Заполнить вручную</button><button class="btn q" id="fclose">Закрыть</button></div></div></dialog>
-<dialog id="key" aria-labelledby="kh"><form class="box" id="kf" style="padding:20px"><h2 id="kh" style="font:800 36px/1 var(--d)">Вход для редактора</h2><p>Ключ нужен только тем, кто добавляет события. Он хранится в этом браузере и отправляется только в GitHub.</p><label>Ключ GitHub<input id="tok" type="password" autocomplete="off"></label><p id="kerr" role="alert"></p><div class="row"><button class="btn">Войти</button><button class="btn q" type="button" id="kout">Выйти</button><button class="btn q" type="button" id="kclose">Закрыть</button></div></form></dialog>
+<dialog id="find" aria-labelledby="fh"><button type="button" class="x" aria-label="Закрыть">×</button><div class="box"><h2 id="fh">Что ждём?</h2><label>Название сериала, фильма, игры, книги, альбома<input id="q" type="search" autocomplete="off" enterkeyhint="search"></label><p id="qs" role="status"></p><div id="res"></div><div class="row"><button class="btn q" id="manual">Заполнить вручную</button></div></div></dialog>
+<dialog id="key" aria-labelledby="kh"><button type="button" class="x" aria-label="Закрыть">×</button><form class="box" id="kf" style="padding:20px"><h2 id="kh" style="font:800 36px/1 var(--d)">Вход для редактора</h2><p>Ключ нужен только тем, кто добавляет события. Он хранится в этом браузере и отправляется только в GitHub.</p><label>Ключ GitHub<input id="tok" type="password" autocomplete="off"></label><p id="kerr" role="alert"></p><div class="row"><button class="btn">Войти</button><button class="btn q" type="button" id="kout">Выйти</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Вернуть</button></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -191,20 +196,27 @@ function tick(){if(loaded&&today&&today!=new Date().toDateString())return render
 setInterval(tick,1000);
 function say(h,p){$('msg').innerHTML=`<h2>${h}</h2><p>${p}</p>`;$('msg').hidden=false}
 function toast(t,u){$('tt').textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
+const ytid=u=>(String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/|^)([\w-]{11})(?![\w-])/)||[])[1];
+function trailer(e){const id=/^https:\/\//.test(e.tr||'')?ytid(e.tr):ytid(e.yt);if(id)return`<button class="btn" id="play" data-y="${id}">Смотреть трейлер</button>`;
+ const u=/^https:\/\//.test(e.tr||'')?e.tr:'https://www.youtube.com/results?search_query='+encodeURIComponent([e.en||e.title,(/^Сезон (\d+)/.exec(e.note||'')||[])[1]?'season '+/^Сезон (\d+)/.exec(e.note)[1]:'','official trailer'].filter(Boolean).join(' '));
+ return`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${e.tr?'Смотреть трейлер':'Найти трейлер на YouTube'}</a>`}
+$('vlinks').onclick=x=>{const b=x.target.closest('#play');if(!b)return;const y=b.dataset.y;$('player').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&rel=0" title="Трейлер" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('player').hidden=false;$('view').scrollTop=0;
+ b.outerHTML=`<a class="btn q" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${y}">Открыть на YouTube</a>`};
 function show(id){const e=ev.find(x=>x.id==id);if(!e)return;cur=e;$('vcard').innerHTML=face(e);$('vtitle').textContent=e.title;$('vdate').textContent=[dstr(e,1),e.where].filter(Boolean).join('\n');$('vabout').textContent=e.about||'';$('vabout').hidden=!e.about;$('vnote').textContent=e.note||'';$('vnote').hidden=!e.note;
- const w=when(e);let l='';if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
+ $('vprev').textContent=e.prev?'Дату изменили, раньше было: '+dstr({...e.prev,at:null}):'';$('vprev').hidden=!e.prev;
+ const w=when(e);let l=trailer(e);if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
  if(w.exact&&!out(e)){const z=n=>String(n).padStart(2,'0'),D=t=>`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}`,I=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),n=new Date(w.t);n.setDate(n.getDate()+1);
  l+=`<a class="btn q" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.title)}&amp;dates=${e.at!=null?I(e.at)+'/'+I(e.at+36e5):D(w.t)+'/'+D(n)}">В Google Календарь</a>`}
  $('vlinks').innerHTML=l;$('cover').hidden=$('edit').hidden=$('del').hidden=!write;if(!$('view').open)$('view').showModal()}
-const F=['title','kind','prec','day','time','month','year','where','about','note','link','img'];
-function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,about:v.about,note:v.note,link:v.link,img:v.img,scene:st.scene,pal:st.pal};
+const F=['title','kind','prec','day','time','month','year','where','about','note','link','img','tr'];
+function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,about:v.about,note:v.note,link:v.link,img:v.img,tr:v.tr,scene:st.scene,pal:st.pal};
  if(v.prec=='day'){e.date=v.day;if(v.day&&v.time)e.at=+new Date(v.day+'T'+v.time)}else if(v.prec=='month')e.date=v.year+'-'+v.month;else if(v.prec=='year')e.date=v.year;return e}
 function sync(){const p=$('prec').value;$('Lday').hidden=$('Ltime').hidden=p!='day';$('Lmonth').hidden=p!='month';$('Lyear').hidden=p!='month'&&p!='year';const e={id:edId,...read()};$('prev').innerHTML=face(e);
  for(const[i,k]of[['scenes','scene'],['pals','pal']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v==st[k])}
 function thumbs(){$('scenes').innerHTML=Object.keys(SC).map(k=>`<button type="button" data-v="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${art({id:'x',title:k,scene:k,pal:st.pal})}</button>`).join('')}
 function open(e,s){const z=n=>String(n).padStart(2,'0'),now=new Date,ks=Object.keys(PALS);edId=e?.id||crypto.randomUUID();st=s?.st||{isNew:!e,scene:e?scene(e):DEF.tv,pal:e&&own(PALS,e.pal)?e.pal:ks[Math.random()*ks.length|0],touched:!!e};if(s)edId=s.id;
- let v={title:'',kind:'tv',prec:'day',day:'',time:'',month:z(now.getMonth()+1),year:now.getFullYear(),where:'',about:'',note:'',link:'',img:''};
- if(e){for(const k of['title','where','about','note','link','img'])v[k]=e[k]||'';v.kind=kind(e);v.prec=['day','month','year'].includes(e.prec)?e.prec:'none';const d=String(e.date||'').split('-');if(e.prec=='day'){v.day=e.date;if(e.at!=null){const t=new Date(e.at);v.day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;v.time=z(t.getHours())+':'+z(t.getMinutes())}}if(e.prec=='month'){v.year=d[0];v.month=d[1]}if(e.prec=='year')v.year=d[0]}
+ let v={title:'',kind:'tv',prec:'day',day:'',time:'',month:z(now.getMonth()+1),year:now.getFullYear(),where:'',about:'',note:'',link:'',img:'',tr:''};
+ if(e){for(const k of['title','where','about','note','link','img','tr'])v[k]=e[k]||'';v.kind=kind(e);v.prec=['day','month','year'].includes(e.prec)?e.prec:'none';const d=String(e.date||'').split('-');if(e.prec=='day'){v.day=e.date;if(e.at!=null){const t=new Date(e.at);v.day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;v.time=z(t.getHours())+':'+z(t.getMinutes())}}if(e.prec=='month'){v.year=d[0];v.month=d[1]}if(e.prec=='year')v.year=d[0]}
  if(s)v=s.v;for(const k of F)$(k).value=v[k];$('edh').textContent=st.isNew?'Новое событие':'Изменить событие';$('err').hidden=true;thumbs();sync();if(!$('ed').open)$('ed').showModal();$('title').focus()}
 $('kind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('month').innerHTML=MON.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
 $('pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" data-v="${k}" title="${PN[k]}" aria-label="${PN[k]}" style="background:linear-gradient(90deg,${p[0]} 25%,${p[1]} 25% 50%,${p[3]} 50% 75%,${p[4]} 75%)"></button>`).join('');
@@ -214,10 +226,10 @@ $('scenes').onclick=e=>{const b=e.target.closest('button');if(b){st.scene=b.data
 $('pals').onclick=e=>{const b=e.target.closest('button');if(b){st.pal=b.dataset.v;thumbs();sync();snap()}};
 const fail=t=>{$('err').textContent=t;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})};
 const why=x=>/denied|grant|permission|writer|forbid|40[134]/i.test((x?.code||'')+(x?.message||''))?'У вас доступ только на просмотр. Войдите с ключом редактора внизу страницы.':'Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.';
-$('f').onsubmit=async x=>{x.preventDefault();const e=read(),y=+$('year').value;if(!e.title)return fail('Напишите название события.');if(e.prec=='day'&&!e.date)return fail('Укажите дату или выберите, что она известна только до месяца или года.');if((e.prec=='month'||e.prec=='year')&&!(y>=2000&&y<=2100))return fail('Укажите год четырьмя цифрами.');if(e.link&&!/^https:\/\//.test(e.link))return fail('Ссылка должна начинаться с https://');if(e.img&&!/^https:\/\//.test(e.img))return fail('Адрес обложки должен начинаться с https://');if(!db)return fail('Нет связи с общей афишей. Обновите страницу.');
- $('save').disabled=true;const was=ev.find(x=>x.id==edId);if(was?.wt){e.wt=was.wt;if(was.auto&&was.img==e.img)e.auto=true}try{await db.doc('events/'+edId).set(e);$('ed').close();snap();toast('Сохранено')}catch(q){fail(why(q))}$('save').disabled=false};
-$('cancel').onclick=()=>$('ed').close();$('ed').onclose=snap;$('vclose').onclick=()=>$('view').close();
-for(const i of['view','ed'])$(i).addEventListener('click',e=>{if(i=='view'&&e.target==$(i))$(i).close()});
+$('f').onsubmit=async x=>{x.preventDefault();const e=read(),y=+$('year').value;if(!e.title)return fail('Напишите название события.');if(e.prec=='day'&&!e.date)return fail('Укажите дату или выберите, что она известна только до месяца или года.');if((e.prec=='month'||e.prec=='year')&&!(y>=2000&&y<=2100))return fail('Укажите год четырьмя цифрами.');if(e.link&&!/^https:\/\//.test(e.link))return fail('Ссылка должна начинаться с https://');if(e.tr&&!/^https:\/\//.test(e.tr))return fail('Ссылка на трейлер должна начинаться с https://');if(e.img&&!/^https:\/\//.test(e.img))return fail('Адрес обложки должен начинаться с https://');if(!db)return fail('Нет связи с общей афишей. Обновите страницу.');
+ $('save').disabled=true;const was=ev.find(x=>x.id==edId);if(was){for(const k of['wt','wd','ep','tvm','en','yt'])if(was[k])e[k]=was[k];if(was.auto&&was.img==e.img)e.auto=true;if(dstr(was)==dstr(e)&&was.seen){e.seen=was.seen;if(was.prev)e.prev=was.prev}}try{await db.doc('events/'+edId).set(e);$('ed').close();snap();toast('Сохранено')}catch(q){fail(why(q))}$('save').disabled=false};
+$('cancel').onclick=()=>$('ed').close();$('ed').onclose=snap;for(const b of document.querySelectorAll('.x'))b.onclick=()=>b.parentNode.close();$('view').addEventListener('close',()=>{$('player').innerHTML='';$('player').hidden=true});
+for(const i of['view','find','key'])$(i).addEventListener('click',e=>{if(e.target==$(i))$(i).close()});
 let forCover=null; // id карточки, если ищем только обложку
 const seek=(id,t)=>{forCover=id;$('fh').textContent=id?'Обложка для карточки':'Что ждём?';$('manual').hidden=!!id;$('q').value=t;$('res').innerHTML='';$('find').showModal();$('q').focus();$('q').oninput()};
 $('add').onclick=()=>seek(null,'');$('cover').onclick=()=>{$('view').close();seek(cur.id,cur.title)};$('edit').onclick=()=>{$('view').close();open(cur)};$('hmore').onclick=()=>show(lead.id);
@@ -232,15 +244,18 @@ const API=`https://api.github.com/repos/${REPO}/contents/events.json`;
 let token='';try{token=localStorage.getItem('gh')||''}catch{}
 const b64=t=>{let o='';for(const c of new TextEncoder().encode(t))o+=String.fromCharCode(c);return btoa(o)},un64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function gh(o={}){const x=await fetch(API,{cache:'no-store',...o,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!x.ok)throw Error('GitHub '+x.status);return x.json()}
-let live={}; // постеры, которые уже есть в Википедии, но ещё не записаны в events.json
-const take=o=>{ev=Object.entries(o).map(([id,d])=>({...d,id,...(d.auto&&live[id]&&{img:live[id]})}));loaded=true;render()};
+let live={},raw={}; // live: что нового нашлось в каталогах; raw: как записано в events.json
+// Дату меняем, только если она сдвинулась в самом каталоге (seen). Дату, исправленную вручную, не трогаем: seen у неё нет.
+function fresh(d,g){if(!g)return d;d={...d};if(d.auto&&g.img){d.img=g.img;delete d.auto}if(g.yt)d.yt=g.yt;
+ if(g.d&&d.seen&&d.seen==g.d.from){const n={prec:g.d.prec,date:g.d.date,at:g.d.at??null};d.seen=n.prec+n.date;if(dstr(d)!=dstr(n)){if(d.prec!='none')d.prev={prec:d.prec,date:d.date};Object.assign(d,n)}}return d}
+const take=o=>{raw=o;ev=Object.entries(o).map(([id,d])=>({...fresh(d,live[id]),id}));loaded=true;render()};
 async function load(){if(token)try{const f=await gh();take(JSON.parse(un64(f.content)));return}catch(e){if(/401/.test(e.message)){token='';mode()}}
  const x=await fetch('events.json?t='+Date.now(),{cache:'no-store'});if(!x.ok)throw Error(x.status);take(await x.json())}
 let line=Promise.resolve();
 const change=(fn,msg)=>line=line.catch(()=>{}).then(async()=>{for(let i=0;;i++){const f=await gh(),o=JSON.parse(un64(f.content));fn(o);try{await gh({method:'PUT',body:JSON.stringify({message:msg,sha:f.sha,content:b64(JSON.stringify(o,null,1))})});take(o);return}catch(e){if(!/409/.test(e.message)||i>2)throw e}}});
 db={doc:p=>{const id=p.slice(7);return{set:({id:_,...d})=>change(o=>o[id]=d,'Событие: '+d.title),delete:()=>change(o=>{delete o[id]},'Удалено событие')}}};
 function mode(){write=!!token;$('add').hidden=!write;$('kout').hidden=!write}
-$('login').onclick=()=>{$('kerr').textContent='';$('tok').value='';$('key').showModal()};$('kclose').onclick=()=>$('key').close();
+$('login').onclick=()=>{$('kerr').textContent='';$('tok').value='';$('key').showModal()};
 $('kout').onclick=()=>{token='';try{localStorage.removeItem('gh')}catch{}mode();$('key').close()};
 $('kf').onsubmit=async e=>{e.preventDefault();const old=token;token=$('tok').value.trim();try{const f=await gh();try{localStorage.setItem('gh',token)}catch{}take(JSON.parse(un64(f.content)));mode();$('key').close();toast('Теперь можно добавлять события')}catch(x){token=old;$('kerr').textContent=/GitHub 4/.test(x.message)?'Ключ не подошёл. Проверьте, что он выдан для этого репозитория и ещё действует.':'Нет связи с GitHub.'}};
 
@@ -250,45 +265,53 @@ let miss=false; // какой-то каталог не ответил, спис�
 const KW=[['tv',/сериал|series|мини-сериал|аниме|anime|sitcom/i],['film',/фильм|film|movie|мультфильм/i],['game',/игр[аы]|game/i],['music',/альбом|album|сингл|single|песня|song/i],['book',/роман|книга|повесть|novel|book|комикс|comic|manga|манга/i]];
 const guess=t=>(KW.map(([k,x])=>[k,t.search(x)]).filter(x=>x[1]>=0).sort((a,b)=>(a[0]=='game'?-1:0)-(b[0]=='game'?-1:0)||a[1]-b[1])[0]||[])[0];
 const text=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
-// Викиданные: точность 11 = день, 10 = месяц, 9 = год. Берём самую точную, из равных самую раннюю.
+// Викиданные: точность 11 = день, 10 = месяц, 9 = год. Берём самую точную, из равных дату США (в других странах часто раньше из-за закрытых премьер), иначе самую раннюю.
 function wdate(c){for(const p of['P577','P580','P585','P1191']){let l=(c?.[p]||[]).filter(x=>x.rank!='deprecated'&&x.mainsnak?.datavalue);if(l.some(x=>x.rank=='preferred'))l=l.filter(x=>x.rank=='preferred');
- const v=l.map(x=>x.mainsnak.datavalue.value).filter(v=>v.precision>=9).sort((a,b)=>Math.min(11,b.precision)-Math.min(11,a.precision)||(a.time<b.time?-1:1))[0];
+ const v=l.map(x=>({v:x.mainsnak.datavalue.value,us:+(x.qualifiers?.P291||[]).some(q=>q.datavalue?.value?.id=='Q30')})).filter(x=>x.v.precision>=9).sort((a,b)=>Math.min(11,b.v.precision)-Math.min(11,a.v.precision)||b.us-a.us||(a.v.time<b.v.time?-1:1))[0]?.v;
  if(v){const d=v.time.slice(1,11);return v.precision>=11?{prec:'day',date:d}:v.precision==10?{prec:'month',date:d.slice(0,7)}:{prec:'year',date:d.slice(0,4)}}}return{prec:'none',date:''}}
 const tall=t=>!!t&&t.height>t.width*1.15; // вертикальная картинка = постер, иначе это логотип или кадр
+// Официальные ролики из Викиданных: трейлер важнее тизера, из равных самый новый. Для сериала не старше года, иначе это прошлый сезон.
+function clip(c,e){const R={Q622550:2,Q110996780:1,Q65552947:1},w=when(e),lim=e.kind=='tv'&&isFinite(w.end)?w.end-34e9:0;
+ return(c?.P1651||[]).filter(x=>x.rank!='deprecated').map(x=>({y:x.mainsnak?.datavalue?.value,r:Math.max(0,...(x.qualifiers?.P3831||[]).map(q=>R[q.datavalue?.value?.id]||0)),t:x.qualifiers?.P577?.[0]?.datavalue?.value?.time?.slice(1,11)||''})).filter(x=>x.r&&/^[\w-]{11}$/.test(x.y)&&(!lim||Date.parse(x.t)>lim)).sort((a,b)=>b.r-a.r||(a.t<b.t?1:-1))[0]?.y}
 async function wiki(lang,q){const j=await J(`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:q,gsrlimit:10,prop:'pageimages|pageprops|description',piprop:'thumbnail',pithumbsize:500,pilicense:'any',ppprop:'wikibase_item'}));
  return(j.query?.pages||[]).filter(p=>p.pageprops?.wikibase_item).map(p=>({q:p.pageprops.wikibase_item,i:p.index,title:p.title,img:p.thumbnail?.source||'',tall:tall(p.thumbnail),desc:p.description||'',link:`https://${lang}.wikipedia.org/wiki/`+encodeURIComponent(p.title.replace(/ /g,'_')),wt:{[lang]:p.title}}))}
 async function wikis(q){const m=new Map,got=await Promise.allSettled([wiki('ru',q),wiki('en',q)]);if(got.every(x=>x.reason))throw Error('wiki');if(got.some(x=>x.reason))miss=true;for(const l of got.map(x=>x.value||[]))for(const p of l){const o=m.get(p.q);if(!o)m.set(p.q,p);else{Object.assign(o.wt,p.wt);o.i=Math.min(o.i,p.i);if(p.img&&!o.tall){o.img=p.img;o.tall=p.tall}o.desc+=' '+p.desc}}
  if(!m.size)return[];const j=await J('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',format:'json',origin:'*',props:'claims|labels|descriptions',languages:'ru|en',ids:[...m.keys()].slice(0,50).join('|')}));
  return[...m.values()].map(p=>{const w=j.entities?.[p.q]||{},d=wdate(w.claims),desc=(w.descriptions?.ru?.value||'')+' '+(w.descriptions?.en?.value||'')+' '+p.desc,k=guess(desc);
- return{title:w.labels?.ru?.value||p.title.replace(/ \([^)]*\)$/,''),en:w.labels?.en?.value||'',kind:k,...d,at:null,img:p.img,link:p.link,note:'',where:'',i:p.i,wt:p.wt,tall:p.tall,tvm:w.claims?.P8600?.[0]?.mainsnak?.datavalue?.value}}).filter(x=>x.kind||x.prec=='day')}
+ return{title:w.labels?.ru?.value||p.title.replace(/ \([^)]*\)$/,''),en:w.labels?.en?.value||'',kind:k,...d,at:null,img:p.img,link:p.link,note:'',where:'',i:p.i,wt:p.wt,wd:p.q,vids:{P1651:w.claims?.P1651},tall:p.tall,tvm:w.claims?.P8600?.[0]?.mainsnak?.datavalue?.value}}).filter(x=>x.kind||x.prec=='day')}
 async function tv(q){return(await J('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).map(({show:s},i)=>({title:s.name,en:s.name,kind:'tv',prec:s.premiered?'day':'none',date:s.premiered||'',at:null,img:(s.image?.original||s.image?.medium||'').replace(/^http:/,'https:'),link:(s.url||'').replace(/^http:/,'https:'),note:'',where:s.webChannel?.name||s.network?.name||'',i:i+1,sum:s.summary,tvm:String(s.id),tall:!!s.image,ended:s.status=='Ended'}))}
 const nm=t=>(t||'').toLowerCase().replace(/[^a-zа-яё0-9]/g,'');
 async function search(q){miss=false;const[a,b]=await Promise.allSettled([tv(q),wikis(q)]);if(a.reason||b.reason)miss=true;if(a.status!='fulfilled'&&b.status!='fulfilled')throw Error('net');const T=a.value||[],W=b.value||[],o=[];
- for(const w of W){const k=T.findIndex(t=>w.kind=='tv'&&(w.tvm?t.tvm==w.tvm:nm(t.title)==nm(w.en)&&t.date.slice(0,4)==w.date.slice(0,4)));if(k>=0){const t=T.splice(k,1)[0];o.push({...t,title:w.title,en:w.en,wt:w.wt,i:Math.min(t.i,w.i)})}else o.push(w)}
+ for(const w of W){const k=T.findIndex(t=>w.kind=='tv'&&(w.tvm?t.tvm==w.tvm:nm(t.title)==nm(w.en)&&t.date.slice(0,4)==w.date.slice(0,4)));if(k>=0){const t=T.splice(k,1)[0];o.push({...t,title:w.title,en:w.en,wt:w.wt,wd:w.wd,vids:w.vids,i:Math.min(t.i,w.i)})}else o.push(w)}
  o.push(...T);const n=nm(q),sc=e=>(out(e)?100:e.prec=='none'?40:0)-([nm(e.title),nm(e.en)].some(x=>x==n)?30:[nm(e.title),nm(e.en)].some(x=>x.includes(n))?15:0)+e.i;return o.sort((x,y)=>sc(x)-sc(y)).slice(0,12)}
 // Описание: первый абзац русской Википедии, иначе английской, иначе TVmaze. Режем по концу предложения.
 const tidy=t=>{t=(t||'').normalize('NFD').replace(/\u0301/g,'').normalize('NFC').split('\n')[0].replace(/ ?\((?:англ|яп|фр|нем|кор|исп|итал?|кит)\.[^)]*\)/g,'').replace(/\s+/g,' ').trim();if(t.length<=600)return t;const c=t.slice(0,600),m=[...c.matchAll(/[а-яёa-z»")\d]{2}[.!?](?= [A-ZА-ЯЁ«"])/g)].pop();return m&&m.index>150?c.slice(0,m.index+m[0].length):c.replace(/\s\S*$/,'')+'…'};
 async function describe(e){for(const l of['ru','en'])if(e.wt?.[l])try{const j=await J(`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',prop:'extracts',exintro:1,explaintext:1,redirects:1,titles:e.wt[l]})),t=tidy(j.query?.pages?.[0]?.extract);if(t.length>40)return t}catch{}return tidy(text(e.sum))}
 // У идущего сериала берём ближайшую серию, а не премьеру первого сезона
 const waits=e=>!!e.wt&&!e.tall&&e.kind!='music';
-async function finish(e){if(e.tvm&&e.kind=='tv'&&!e.ended)try{const s=await J(`https://api.tvmaze.com/shows/${encodeURIComponent(e.tvm)}?embed=nextepisode`),n=s._embedded?.nextepisode;if(n?.airdate){e.date=n.airdate;e.prec='day';if(n.airtime&&n.airstamp)e.at=Date.parse(n.airstamp);if(!(n.season==1&&n.number==1))e.note=`Сезон ${n.season}, серия ${n.number}`}}catch{}
- const ks=Object.keys(PALS);return{title:e.title,kind:e.kind||'other',prec:e.prec,date:e.date,at:e.at,where:e.where,about:await describe(e),note:e.note,link:e.link,img:e.img,scene:DEF[e.kind||'other'],pal:ks[Math.random()*ks.length|0],...(e.wt&&{wt:e.wt}),...(waits(e)&&{auto:true})}}
+async function finish(e){if(e.tvm&&e.kind=='tv'&&!e.ended)try{const s=await J(`https://api.tvmaze.com/shows/${encodeURIComponent(e.tvm)}?embed=nextepisode`),n=s._embedded?.nextepisode;if(n?.airdate){e.ep=n.id;e.date=n.airdate;e.prec='day';if(n.airtime&&n.airstamp)e.at=Date.parse(n.airstamp);if(!(n.season==1&&n.number==1))e.note=`Сезон ${n.season}, серия ${n.number}`}}catch{}
+ const ks=Object.keys(PALS);return{title:e.title,kind:e.kind||'other',prec:e.prec,date:e.date,at:e.at,where:e.where,about:await describe(e),note:e.note,link:e.link,img:e.img,scene:DEF[e.kind||'other'],pal:ks[Math.random()*ks.length|0],seen:e.prec+e.date,yt:clip(e.vids,e)||'',...Object.fromEntries(['wt','wd','ep','tvm','en'].filter(k=>e[k]).map(k=>[k,e[k]])),...(waits(e)&&{auto:true})}}
 let found=[],qn=0,qt;
 $('q').oninput=()=>{clearTimeout(qt);const q=$('q').value.trim(),n=++qn;if(q.length<2){$('res').innerHTML='';$('qs').textContent='';return}$('qs').textContent='Ищу…';
  qt=setTimeout(async()=>{try{let l=await search(q);if(n!=qn)return;if(forCover)l=l.filter(e=>e.img);found=l;$('qs').textContent=miss?'Один из каталогов сейчас не ответил, список может быть неполным. Если нужного нет, повторите поиск через минуту.':l.length?(forCover?'Выберите картинку. Название и дата карточки не изменятся.':'Выберите нужное, и оно сразу добавится.'):'Ничего не нашлось. Попробуйте название на английском или заполните вручную.';
  $('res').innerHTML=l.map((e,i)=>`<button data-i="${i}"><span class="th">${art({...e,id:'r'+i,scene:DEF[e.kind||'other']})}${pic(e)}</span><span><strong>${esc(e.title)}</strong>${e.en&&nm(e.en)!=nm(e.title)?`<small>${esc(e.en)}</small>`:''}<small>${[KINDS[e.kind||'other'],dstr(e)].map(esc).join(', ')}</small></span></button>`).join('')}catch{if(n==qn){$('res').innerHTML='';$('qs').textContent='Каталоги не отвечают. Попробуйте ещё раз чуть позже.'}}},600)};
 $('res').onclick=async x=>{const b=x.target.closest('button');if(!b)return;for(const k of $('res').children)k.disabled=true;if(forCover){const id=forCover,f=found[b.dataset.i],img=f.img;$('qs').textContent='Сохраняю…';try{await change(o=>{if(!o[id])throw Error('нет карточки');o[id].img=img;delete o[id].auto;if(f.wt&&waits(f)){o[id].wt=f.wt;o[id].auto=true}},'Обложка: '+f.title);$('find').close();toast('Обложка обновлена')}catch(q){$('qs').textContent=why(q);for(const k of $('res').children)k.disabled=false}return}
 $('qs').textContent='Добавляю…';try{const e=await finish({...found[b.dataset.i]});await db.doc('events/'+crypto.randomUUID()).set(e);$('find').close();toast('Добавлено: '+e.title)}catch(q){$('qs').textContent=why(q);for(const k of $('res').children)k.disabled=false}};
-$('manual').onclick=()=>{const t=$('q').value.trim();$('find').close();open();$('title').value=t;sync()};$('fclose').onclick=()=>$('find').close();
-// Карточки с auto:true ждут постер. Не чаще раза в 6 часов смотрим, не появилась ли в статье вертикальная картинка.
-// Нашлась: показываем всем сразу, а если открыл редактор, ещё и записываем в events.json.
-async function posters(){const L=ev.filter(e=>e.auto&&e.wt);if(!L.length)return;const ids=L.map(e=>e.id).sort().join();let c={};try{c=JSON.parse(localStorage.getItem('posters'))||{}}catch{}
- if(c.ids!=ids||!(Date.now()-c.at<216e5)){const got={};for(const l of['ru','en']){const M=L.filter(e=>e.wt[l]&&!got[e.id]).slice(0,50);if(!M.length)continue;
-  const{query:q={}}=await J(`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,prop:'pageimages',piprop:'thumbnail',pilimit:50,pithumbsize:500,pilicense:'any',titles:M.map(e=>e.wt[l]).join('|')}));
-  for(const e of M){let t=e.wt[l];for(const x of[...(q.normalized||[]),...(q.redirects||[])])if(x.from==t)t=x.to;const p=(q.pages||[]).find(p=>p.title==t);if(tall(p?.thumbnail))got[e.id]=p.thumbnail.source}}
-  c={ids,at:Date.now(),got};try{localStorage.setItem('posters',JSON.stringify(c))}catch{}}
- live=c.got||{};if(!Object.keys(live).length)return;for(const e of ev)if(e.auto&&live[e.id])e.img=live[e.id];render();
- if(write)await change(o=>{for(const id in live)if(o[id]?.auto){o[id].img=live[id];delete o[id].auto}},'Появились постеры')}
-mode();load().then(()=>posters().catch(()=>{}),()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
+$('manual').onclick=()=>{const t=$('q').value.trim();$('find').close();open();$('title').value=t;sync()};
+// Не чаще раза в 6 часов смотрим, не появились ли постеры и трейлеры и не сдвинулись ли даты будущих событий.
+// Новое показываем всем сразу, а если открыл редактор, ещё и записываем в events.json.
+async function news(){const L=ev.filter(e=>!out(e)&&(e.wd||e.ep||e.tvm||(e.auto&&e.wt)));if(!L.length)return;const key=L.map(e=>[e.id,e.seen,e.auto].join()).sort().join('|');let c={};try{c=JSON.parse(localStorage.getItem('news'))||{}}catch{}
+ if(c.key!=key||!(Date.now()-c.at<216e5)){const got={},add=(id,o)=>got[id]={...got[id],...o};let bad=false;const step=async f=>{try{await f()}catch{bad=true}};
+  for(const l of['ru','en'])await step(async()=>{const M=L.filter(e=>e.auto&&e.wt?.[l]&&!got[e.id]?.img).slice(0,50);if(!M.length)return;
+   const{query:q={}}=await J(`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,prop:'pageimages',piprop:'thumbnail',pilimit:50,pithumbsize:500,pilicense:'any',titles:M.map(e=>e.wt[l]).join('|')}));
+   for(const e of M){let t=e.wt[l];for(const x of[...(q.normalized||[]),...(q.redirects||[])])if(x.from==t)t=x.to;const p=(q.pages||[]).find(p=>p.title==t);if(tall(p?.thumbnail))add(e.id,{img:p.thumbnail.source})}});
+  const src={},W=L.filter(e=>e.wd);for(let i=0;i<W.length;i+=50)await step(async()=>{const M=W.slice(i,i+50),j=await J('https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',format:'json',origin:'*',props:'claims',ids:[...new Set(M.map(e=>e.wd))].join('|')}));
+   for(const e of M){const k=j.entities?.[e.wd]?.claims,y=k&&clip(k,e);if(y&&y!=e.yt)add(e.id,{yt:y});if(k&&!e.ep&&!e.tvm)src[e.id]=wdate(k)}});
+  for(const e of L.filter(e=>e.seen&&(e.ep||e.tvm)))await step(async()=>{const x=await J('https://api.tvmaze.com/'+(e.ep?'episodes/'+e.ep:'shows/'+e.tvm)),d=e.ep?x.airdate:x.premiered;if(d)src[e.id]={prec:'day',date:d,at:e.ep&&x.airtime&&x.airstamp?Date.parse(x.airstamp):null}});
+  for(const e of L){const d=src[e.id];if(d&&e.seen&&d.prec!='none'&&d.prec+d.date!=e.seen&&when(d).end>Date.now())add(e.id,{d:{...d,from:e.seen}})}
+  c={key,at:bad?Date.now()-198e5:Date.now(),got};try{localStorage.setItem('news',JSON.stringify(c))}catch{}}
+ live=c.got||{};const ch=o=>Object.keys(live).filter(id=>o[id]&&JSON.stringify(fresh(o[id],live[id]))!=JSON.stringify(o[id]));if(!ch(raw).length)return;take(raw);
+ if(write)await change(o=>{for(const id of ch(o))o[id]=fresh(o[id],live[id])},'Обновлены даты, постеры или трейлеры')}
+mode();load().then(()=>news().catch(()=>{}),()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded&&!document.querySelector('dialog[open]'))load().catch(()=>{})});
 }</script></body></html>
