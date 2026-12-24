@@ -394,6 +394,12 @@ async function news(){const L=ev.filter(e=>!out(e)&&(e.wd||e.ep||e.tvm||(e.auto&
  live=c.got||{};const ch=o=>Object.keys(live).filter(id=>o[id]&&JSON.stringify(fresh(o[id],live[id]))!=JSON.stringify(o[id]));if(!ch(raw).length)return;take(raw);
  if(write)await change(o=>{for(const id of ch(o))o[id]=fresh(o[id],live[id])},'Обновлены даты, постеры или трейлеры')}
 mode();tune();load().then(()=>{jump();return news().catch(()=>{})},()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
+// Сайт сам переходит на новую версию: сравниваем свой код с выложенным. Открытую карточку, форму и трейлер не прерываем.
+{const own=document.currentScript.textContent+document.querySelector('style').textContent;let at=0,next='';
+ const go=()=>{if(!next||document.hidden||document.querySelector('dialog[open]'))return;try{if(sessionStorage.getItem('ver')==next)return;sessionStorage.setItem('ver',next)}catch{return}location.reload()};
+ const look=async()=>{if(document.hidden||next||Date.now()-at<6e5&&at)return;at=Date.now();try{const x=await fetch('index.html?t='+at,{cache:'no-store'});if(!x.ok)return;const d=new DOMParser().parseFromString(await x.text(),'text/html'),t=(d.querySelector('body script')?.textContent||'')+(d.querySelector('style')?.textContent||'');
+  if(t.length<1e4||t==own)return;next=[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)+'';go()}catch{}};
+ document.addEventListener('visibilitychange',look);setInterval(()=>{look();go()},5000);look()}
 // Подсказка про иконку: только на телефоне, не из самой иконки, до первого «×»
 {const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),andr=/Android/.test(ua),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let no=false,ask=null;try{no=!!localStorage.getItem('noicon')}catch{}
  const hide=()=>{$('inst').hidden=true;try{localStorage.setItem('noicon','1')}catch{}};$('ino').onclick=hide;addEventListener('appinstalled',hide);
