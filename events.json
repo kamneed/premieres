@@ -95,7 +95,12 @@
   "scene": "comic",
   "pal": "rose",
   "about": "Продолжение «Мстителей: Судный день» и финал Шестой фазы и всей «Саги Мультивселенной» Marvel. Режиссёры Энтони и Джо Руссо, в актёрском составе Роберт Дауни-младший, Крис Эванс, Педро Паскаль и Том Холланд.",
-  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/500px-Avengers_Secret_Wars_logo.jpg"
+  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/7/7a/Avengers_Secret_Wars_logo.jpg/500px-Avengers_Secret_Wars_logo.jpg",
+  "wt": {
+   "ru": "Мстители: Секретные войны",
+   "en": "Avengers: Secret Wars"
+  },
+  "auto": true
  },
  "7f5ccc32-8a5a-4437-9aab-4e5964738829": {
   "title": "Легенда о Зельде",
