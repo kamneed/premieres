@@ -41,20 +41,6 @@
   "img": "https://upload.wikimedia.org/wikipedia/ru/0/09/Metro_2039_cover_art.jpg",
   "about": "Шутер от первого лица от студии 4A Games, продолжение Metro Exodus (2019)."
  },
- "ff7-revelation": {
-  "title": "Final Fantasy VII Revelation",
-  "kind": "game",
-  "prec": "day",
-  "date": "2027-04-08",
-  "at": null,
-  "where": "PS5, Switch 2, Xbox Series, PC",
-  "note": "Финал трилогии ремейков.",
-  "link": "https://press.na.square-enix.com/FINAL-FANTASY-VII-REVELATION-RELEASES-APRIL-8-2027-ON-PHYSICAL-AND-DIG",
-  "scene": "peaks",
-  "pal": "ice",
-  "img": "https://thumb.wikimedia.org/wikipedia/ru/thumb/c/c6/FFVIIRevelation.jpg/500px-FFVIIRevelation.jpg",
-  "about": "Ролевой экшен, завершающий трилогию ремейков Final Fantasy VII. Действие начинается сразу после Rebirth: наёмник Клауд Страйф и его спутники готовятся к последней схватке с Сефиротом, чтобы спасти планету от Метеора."
- },
  "starfighter": {
   "title": "Звёздные войны: Звёздный истребитель",
   "kind": "film",
