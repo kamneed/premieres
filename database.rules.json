@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": true,
+    "people": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+      }
+    },
+    "r": {
+      "$event": {
+        ".validate": "$event.matches(/^[a-zA-Z0-9-]+$/) && $event.length <= 60",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          "e": { ".validate": "newData.isString() && newData.val().matches(/^(fire|heart|love|wow|cry|bored)$/)" },
+          "m": { ".validate": "newData.isString() && newData.val().matches(/^(w|d)$/)" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
