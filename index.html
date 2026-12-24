@@ -3,6 +3,9 @@
 <title>Ждём премьеры</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#3b0a14"><meta name="apple-mobile-web-app-title" content="Премьеры">
+<meta property="og:title" content="Ждём премьеры"><meta property="og:description" content="Сколько осталось до сериалов, фильмов и игр, которые мы ждём"><meta property="og:image" content="https://kamneed.github.io/premieres/icon-512.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#3b0a14;--deep:#26060c;--ink:#fff1ec;--soft:#e9b9b2;--line:#7a2c38;--acc:#ffd257;--on:#2a0a0a;--d:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
@@ -82,6 +85,8 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 .info h2,.box h2{padding-right:36px}
 #player{grid-column:1/-1;margin-top:34px;aspect-ratio:16/9;background:#000}#player iframe{display:block;width:100%;height:100%;border:0}
 #vprev{color:var(--acc)}
+.card em{position:absolute;top:10px;right:10px;z-index:1;padding:3px 10px;border-radius:6px;background:var(--acc);color:var(--on);font:600 13px/1.5 "Golos Text",system-ui,sans-serif}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);padding:10px 16px;border-radius:8px}
 #toast button{min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline}
 @media(max-width:480px){.w6{display:none}}
@@ -100,7 +105,7 @@ footer button{border:0;background:none;padding:0;min-height:44px;color:inherit;t
 <section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
 </div></main>
 <footer><div class="in">Даты премьер переносят, а в разных странах они могут отличаться. Время показано по вашему часовому поясу. Данные и обложки: TVmaze, Википедия, Викиданные. <button id="login">Вход для редактора</button></div></footer>
-<dialog id="view" aria-labelledby="vtitle"><button type="button" class="x" aria-label="Закрыть">×</button><div class="two"><div id="player" hidden></div><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vprev"></p><p id="vabout"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row"><button class="btn q" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button></div></div></div></dialog>
+<dialog id="view" aria-labelledby="vtitle"><button type="button" class="x" aria-label="Закрыть">×</button><div class="two"><div id="player" hidden></div><div id="vcard" class="card"></div><div class="info"><h2 id="vtitle"></h2><p id="vdate"></p><p id="vprev"></p><p id="vabout"></p><p id="vnote"></p><div class="row" id="vlinks"></div><div class="row" id="vme" role="group" aria-label="Моя отметка и ссылка"></div><div class="row"><button class="btn q" id="edit">Изменить</button><button class="btn q" id="cover">Найти обложку</button><button class="btn q" id="del">Удалить</button></div></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><div class="two"><div class="card" id="prev"></div><form id="f" novalidate>
 <h2 id="edh">Новое событие</h2>
 <label>Название<input id="title" maxlength="90" autocomplete="off"></label>
@@ -179,13 +184,19 @@ const dstr=(e,full)=>{const w=when(e);return w.exact?w.t.toLocaleDateString('ru'
 function face(e){const w=when(e),p=pal(e);let b,s='',c='';if(w.exact){const n=diff(w.t);if(n>0){b=n;s=days(n)}else if(n==0){c='w';b=w.t>Date.now()||e.at==null?'Сегодня':'Уже вышло'}else{b=-n;s=days(-n)+' назад'}}else{c='w';b=w.text[0].toUpperCase()+w.text.slice(1)}
  return`${art(e)}${pic(e)}<i style="--n:${p[3]}"></i><span style="--l:${p[4]}"><b class="${c}">${esc(b)}</b><small>${s}</small><strong>${esc(e.title||'Название события')}</strong><small>${KINDS[kind(e)]}${w.exact?', '+esc(dstr(e)):''}</small></span>`}
 let ev=[],db=null,write=false,filt='all',cur=null,edId=null,st={},gone=null,lead=null,today='',loaded=false,TT;
-const card=e=>`<button class="card" data-id="${esc(e.id)}">${face(e)}</button>`;
+// Личные отметки: w = жду, d = посмотрено. Живут только в этом браузере.
+const DONE={tv:'Посмотрено',film:'Посмотрено',game:'Пройдено',music:'Послушано',book:'Прочитано',other:'Было'};
+let marks={};try{marks=JSON.parse(localStorage.getItem('marks'))||{}}catch{}
+const mark=e=>own(marks,e.id)?marks[e.id]:'';
+const card=e=>`<button class="card" data-id="${esc(e.id)}">${face(e)}${mark(e)?`<em>${mark(e)=='d'?DONE[kind(e)]:'Жду'}</em>`:''}</button>`;
+const mine=e=>{$('vme').innerHTML=[['w','Жду'],...(out(e)||mark(e)=='d'?[['d',DONE[kind(e)]]]:[])].map(([k,v])=>`<button class="btn q" data-m="${k}" aria-pressed="${mark(e)==k}">${v}</button>`).join('')+'<button class="btn q" id="share">Поделиться</button>'};
+const link=e=>location.origin+location.pathname+'#'+encodeURIComponent(e.id);
 function render(){if(!loaded)return;today=new Date().toDateString();$('msg').hidden=ev.length>0;$('body').hidden=!ev.length;
  if(!ev.length)say('Афиша пока пустая','Добавьте первую премьеру: понадобятся название и дата, а постер нарисуется сам.');
- const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old=s.filter(out).reverse();if(filt!='all'&&!ev.some(e=>kind(e)==filt))filt='all';
- const f=e=>filt=='all'||kind(e)==filt;lead=up.find(e=>when(e).exact&&(when(e).t>Date.now()||diff(when(e).t)==0))||null;
- $('chips').innerHTML=[['all','Все'],...Object.entries(KINDS).filter(([k])=>ev.some(e=>kind(e)==k))].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==filt}">${v}</button>`).join('');
- $('wall').innerHTML=up.filter(f).map(card).join('')||'<p>Здесь пока нет будущих премьер.</p>';$('pwall').innerHTML=old.filter(f).map(card).join('');$('past').hidden=!old.some(f);
+ const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old=s.filter(out).reverse();const f=e=>filt=='all'||(filt[0]=='_'?mark(e)==filt[1]:kind(e)==filt);if(!ev.some(f))filt='all';
+ lead=up.find(e=>when(e).exact&&(when(e).t>Date.now()||diff(when(e).t)==0))||null;
+ $('chips').innerHTML=[['all','Все'],...Object.entries(KINDS).filter(([k])=>ev.some(e=>kind(e)==k)),...[['_w','Я жду'],['_d','Уже видели']].filter(([k])=>ev.some(e=>mark(e)==k[1])).map(([k,v])=>[k,v+': '+ev.filter(e=>mark(e)==k[1]).length])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==filt}">${v}</button>`).join('');
+ $('wall').innerHTML=up.filter(f).map(card).join('')||(filt=='_d'?'':'<p>Здесь пока нет будущих премьер.</p>');$('pwall').innerHTML=old.filter(f).map(card).join('');$('past').hidden=!old.some(f);
  $('hero').hidden=!lead;if(lead){$('htitle').textContent=lead.title;$('hmeta').textContent=[KINDS[kind(lead)],dstr(lead,1),lead.where].filter(Boolean).join(', ');hart();tick()}}
 function hart(){const h=$('hero');if(lead&&h.clientHeight)$('hart').innerHTML=art(lead,Math.max(240,Math.round(400*h.clientWidth/h.clientHeight)))+pic(lead,'bl')+pic(lead,'ps')}
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('hero').clientWidth;if(w!=lw){lw=w;hart()}});ro.observe($('hero'));
@@ -204,10 +215,8 @@ $('vlinks').onclick=x=>{const b=x.target.closest('#play');if(!b)return;const y=b
  b.outerHTML=`<a class="btn q" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${y}">Открыть на YouTube</a>`};
 function show(id){const e=ev.find(x=>x.id==id);if(!e)return;cur=e;$('vcard').innerHTML=face(e);$('vtitle').textContent=e.title;$('vdate').textContent=[dstr(e,1),e.where].filter(Boolean).join('\n');$('vabout').textContent=e.about||'';$('vabout').hidden=!e.about;$('vnote').textContent=e.note||'';$('vnote').hidden=!e.note;
  $('vprev').textContent=e.prev?'Дату изменили, раньше было: '+dstr({...e.prev,at:null}):'';$('vprev').hidden=!e.prev;
- const w=when(e);let l=trailer(e);if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
- if(w.exact&&!out(e)){const z=n=>String(n).padStart(2,'0'),D=t=>`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}`,I=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),n=new Date(w.t);n.setDate(n.getDate()+1);
- l+=`<a class="btn q" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.title)}&amp;dates=${e.at!=null?I(e.at)+'/'+I(e.at+36e5):D(w.t)+'/'+D(n)}">В Google Календарь</a>`}
- $('vlinks').innerHTML=l;$('cover').hidden=$('edit').hidden=$('del').hidden=!write;if(!$('view').open)$('view').showModal()}
+ let l=trailer(e);if(/^https:\/\//.test(e.link||''))l+=`<a class="btn q" target="_blank" rel="noopener" href="${esc(e.link)}">Открыть ссылку</a>`;
+ $('vlinks').innerHTML=l;mine(e);if(location.hash.slice(1)!=encodeURIComponent(id))history.replaceState(null,'','#'+encodeURIComponent(id));$('cover').hidden=$('edit').hidden=$('del').hidden=!write;if(!$('view').open)$('view').showModal()}
 const F=['title','kind','prec','day','time','month','year','where','about','note','link','img','tr'];
 function read(){const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()])),e={title:v.title,kind:v.kind,prec:v.prec,date:'',at:null,where:v.where,about:v.about,note:v.note,link:v.link,img:v.img,tr:v.tr,scene:st.scene,pal:st.pal};
  if(v.prec=='day'){e.date=v.day;if(v.day&&v.time)e.at=+new Date(v.day+'T'+v.time)}else if(v.prec=='month')e.date=v.year+'-'+v.month;else if(v.prec=='year')e.date=v.year;return e}
@@ -228,7 +237,13 @@ const fail=t=>{$('err').textContent=t;$('err').hidden=false;$('err').scrollIntoV
 const why=x=>/denied|grant|permission|writer|forbid|40[134]/i.test((x?.code||'')+(x?.message||''))?'У вас доступ только на просмотр. Войдите с ключом редактора внизу страницы.':'Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.';
 $('f').onsubmit=async x=>{x.preventDefault();const e=read(),y=+$('year').value;if(!e.title)return fail('Напишите название события.');if(e.prec=='day'&&!e.date)return fail('Укажите дату или выберите, что она известна только до месяца или года.');if((e.prec=='month'||e.prec=='year')&&!(y>=2000&&y<=2100))return fail('Укажите год четырьмя цифрами.');if(e.link&&!/^https:\/\//.test(e.link))return fail('Ссылка должна начинаться с https://');if(e.tr&&!/^https:\/\//.test(e.tr))return fail('Ссылка на трейлер должна начинаться с https://');if(e.img&&!/^https:\/\//.test(e.img))return fail('Адрес обложки должен начинаться с https://');if(!db)return fail('Нет связи с общей афишей. Обновите страницу.');
  $('save').disabled=true;const was=ev.find(x=>x.id==edId);if(was){for(const k of['wt','wd','ep','tvm','en','yt'])if(was[k])e[k]=was[k];if(was.auto&&was.img==e.img)e.auto=true;if(dstr(was)==dstr(e)&&was.seen){e.seen=was.seen;if(was.prev)e.prev=was.prev}}try{await db.doc('events/'+edId).set(e);$('ed').close();snap();toast('Сохранено')}catch(q){fail(why(q))}$('save').disabled=false};
-$('cancel').onclick=()=>$('ed').close();$('ed').onclose=snap;for(const b of document.querySelectorAll('.x'))b.onclick=()=>b.parentNode.close();$('view').addEventListener('close',()=>{$('player').innerHTML='';$('player').hidden=true});
+$('cancel').onclick=()=>$('ed').close();$('ed').onclose=snap;for(const b of document.querySelectorAll('.x'))b.onclick=()=>b.parentNode.close();$('view').addEventListener('close',()=>{$('player').innerHTML='';$('player').hidden=true;if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+$('vme').onclick=async x=>{const b=x.target.closest('button');if(!b)return;const k=b.dataset.m;if(k){if(marks[cur.id]==k)delete marks[cur.id];else marks[cur.id]=k;try{localStorage.setItem('marks',JSON.stringify(marks))}catch{toast('Браузер не даёт сохранить отметку')}mine(cur);render();$('vme').querySelector(`[data-m="${k}"]`)?.focus();return}
+ const u=link(cur),t=cur.title+', '+dstr(cur);if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:cur.title,text:t,url:u})}catch{}return}
+ try{await navigator.clipboard.writeText(u);b.textContent='Ссылка скопирована'}catch{b.outerHTML='<input readonly aria-label="Ссылка на событие" value="'+esc(u)+'" onfocus="this.select()">'}};
+// Ссылка вида …/premieres/#harry-potter сразу открывает карточку
+const jump=()=>{let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}if(!id||!loaded)return;if(ev.some(e=>e.id==id)){for(const d of document.querySelectorAll('dialog[open]'))if(d.id=='ed'||d.id=='find')return;show(id)}else{history.replaceState(null,'',location.pathname);toast('Этого события в афише уже нет')}};
+addEventListener('hashchange',jump);
 for(const i of['view','find','key'])$(i).addEventListener('click',e=>{if(e.target==$(i))$(i).close()});
 let forCover=null; // id карточки, если ищем только обложку
 const seek=(id,t)=>{forCover=id;$('fh').textContent=id?'Обложка для карточки':'Что ждём?';$('manual').hidden=!!id;$('q').value=t;$('res').innerHTML='';$('find').showModal();$('q').focus();$('q').oninput()};
@@ -312,6 +327,6 @@ async function news(){const L=ev.filter(e=>!out(e)&&(e.wd||e.ep||e.tvm||(e.auto&
   c={key,at:bad?Date.now()-198e5:Date.now(),got};try{localStorage.setItem('news',JSON.stringify(c))}catch{}}
  live=c.got||{};const ch=o=>Object.keys(live).filter(id=>o[id]&&JSON.stringify(fresh(o[id],live[id]))!=JSON.stringify(o[id]));if(!ch(raw).length)return;take(raw);
  if(write)await change(o=>{for(const id of ch(o))o[id]=fresh(o[id],live[id])},'Обновлены даты, постеры или трейлеры')}
-mode();load().then(()=>news().catch(()=>{}),()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
+mode();load().then(()=>{jump();return news().catch(()=>{})},()=>say('Афиша не загрузилась','Проверьте интернет и обновите страницу.'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded&&!document.querySelector('dialog[open]'))load().catch(()=>{})});
 }</script></body></html>
