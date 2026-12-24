@@ -94,5 +94,18 @@
   "link": "",
   "scene": "comic",
   "pal": "rose"
+ },
+ "7f5ccc32-8a5a-4437-9aab-4e5964738829": {
+  "title": "Легенда о Зельде",
+  "kind": "film",
+  "prec": "day",
+  "date": "2027-04-30",
+  "at": null,
+  "where": "",
+  "note": "",
+  "link": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(film)",
+  "img": "https://upload.wikimedia.org/wikipedia/en/d/d5/The_Legend_of_Zelda_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "scene": "comic",
+  "pal": "moss"
  }
 }
