@@ -1,9 +1,15 @@
 {
   "rules": {
-    ".read": true,
-    "people": {
+    ".read": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val()",
+    "in": {
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val() === root.child('code').val()"
+      }
+    },
+    "people": {
+      "$uid": {
+        ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && auth.uid === $uid",
         ".validate": "newData.isString() && newData.val().length <= 30 && newData.val().matches(/^[^.$#\\[\\]\\/]+$/)"
       }
     },
@@ -11,7 +17,7 @@
       "$event": {
         ".validate": "$event.matches(/^[a-zA-Z0-9-]+$/) && $event.length <= 60",
         "$who": {
-          ".write": "auth != null && (auth.uid === $who || (root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who))",
+          ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && (auth.uid === $who || (root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who))",
           "e": {
             ".validate": "newData.isString() && newData.val().matches(/^(fire|heart|love|wow|cry|bored)$/)"
           },
@@ -25,14 +31,15 @@
       }
     },
     "kino": {
+      ".read": true,
       "off": {
         "$movie": {
-          ".write": "auth != null && root.child('people').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && root.child('people').child(auth.uid).exists()",
           ".validate": "$movie.matches(/^[0-9]+$/) && $movie.length <= 8 && newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
         }
       },
       "fav": {
-        ".write": "auth != null && root.child('people').child(auth.uid).exists()",
+        ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && root.child('people').child(auth.uid).exists()",
         "$cinema": {
           ".validate": "$cinema.matches(/^(set|c[0-9]+)$/) && $cinema.length <= 8 && newData.val() === true"
         }
@@ -45,7 +52,7 @@
       "$movie": {
         ".validate": "$movie.matches(/^[0-9]+$/) && $movie.length <= 8",
         "$who": {
-          ".write": "auth != null && root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who",
+          ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who",
           ".validate": "newData.hasChildren(['s', 'd', 't', 'c', 'h', 'n'])",
           "s": {
             ".validate": "newData.isNumber()"
@@ -78,7 +85,7 @@
       "$session": {
         ".validate": "$session.matches(/^[0-9]+$/) && $session.length <= 10",
         "$who": {
-          ".write": "auth != null && root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who",
+          ".write": "auth != null && root.child('code').exists() && root.child('in').child(auth.uid).val() === root.child('code').val() && root.child('people').child(auth.uid).exists() && root.child('people').child(auth.uid).val().toLowerCase() === $who",
           ".validate": "newData.hasChildren(['k', 'd', 't', 'c', 'h', 'n', 'm', 'f'])",
           "k": {
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8"
