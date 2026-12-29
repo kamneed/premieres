@@ -178,5 +178,21 @@
   "en": "Avengers: Doomsday",
   "yt": "Wb8Tq_HD4E8",
   "yts": "22026-11-23"
+ },
+ "2e3e7d3c-ed88-4ed5-a54f-53d09e6d8e26": {
+  "title": "Джуманджи: Ғаламат қашу",
+  "kind": "film",
+  "prec": "day",
+  "date": "2026-12-31",
+  "at": null,
+  "where": "В кино",
+  "about": "Заключительная часть франшизы «Джуманджи» является прямым продолжением фильма «Джуманджи: Новый уровень».",
+  "note": "",
+  "link": "",
+  "img": "https://cdn.kino.kz/movies/Jumanji__Galamat_qashu/p168x242.webp",
+  "scene": "comic",
+  "pal": "violet",
+  "en": "Jumanji: Galamat qashu",
+  "kz": 12492
  }
 }
