@@ -527,7 +527,7 @@ const quick=async(u,ms=15000)=>{const c=new AbortController,t=setTimeout(()=>c.a
 const kq=async L=>{const o=[];await Promise.all(Array.from({length:Math.ceil(L.length/10)},async(_,b)=>{const P=L.slice(b*10,b*10+10),x=await quick(KQ+P.map(p=>p[0]).join(',')+'?batch=1&input='+encodeURIComponent(JSON.stringify(Object.fromEntries(P.map((p,i)=>[i,{json:p[1]}])))));const j=await x.json();if(!Array.isArray(j))throw Error(x.status);P.forEach((_,i)=>o[b*10+i]=j[i]?.result?.data?.json??null)}));return o};
 const fav=()=>{const f=dig(pool,'kino','fav');return f?.set?Object.keys(f).filter(k=>k[0]=='c').map(k=>+k.slice(1)):[784,99]};
 const nmz=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
-const kzOf=e=>e.kzm||(e.kz&&M.get(+e.kz))||(kind(e)=='film'&&[...M.values()].find(m=>{const w=when(e);return(nmz(m.orig)==nmz(e.en)&&nmz(e.en)||nmz(m.name)==nmz(e.title))&&(!w.exact||!m.prem||Math.abs(dd(m.prem)-w.t)<120*864e5)}))||null;
+const kzOf=e=>e.kzm||(e.kz&&(M.get(+e.kz)||[...M.values()].find(m=>m.also.includes(+e.kz))))||(kind(e)=='film'&&[...M.values()].find(m=>{const w=when(e);return(nmz(m.orig)==nmz(e.en)&&nmz(e.en)||nmz(m.name)==nmz(e.title))&&(!w.exact||!m.prem||Math.abs(dd(m.prem)-w.t)<120*864e5)}))||null;
 const now=()=>Date.now(),lv=(m,d)=>(T[m.id]?.[d]||[]).filter(s=>start(d,s[1])>now()),rawDays=m=>[...(A[m.id]||[])].filter(d=>d>=iso(new Date(now()-6*36e5))&&(!T[m.id]?.[d]||lv(m,d).length)).sort();
 const pass0=L=>L.filter(s=>(!S.lang||LN(s[2])==S.lang)&&(!S.eve||(h=>h>=18||h<6)(+s[1].slice(0,2)))).sort((a,b)=>start(a[7],a[1])-start(b[7],b[1]));
 const pre=m=>{const d=rawDays(m)[0];return m.pre&&!!d&&dd(d)>now()},hasIm=m=>Object.values(T[m.id]||{}).some(L=>L.some(s=>hk(s[4])=='IMAX'&&start(s[7],s[1])>now()));
