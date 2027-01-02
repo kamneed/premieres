@@ -41,6 +41,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .card small{display:block;font-size:14px;line-height:1.35}
 .card strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 25px/1 var(--d);margin-block:10px 5px;overflow-wrap:anywhere}
 #past .card{filter:saturate(.45)}
+#now h2{font:800 24px/1 var(--d);margin:18px 0 10px}#nwall{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.nw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:0;border-radius:8px;background:var(--deep);color:var(--ink);text-align:left}.nw .po{position:relative;width:44px;height:66px;border-radius:4px;overflow:hidden}.nw .po :is(svg,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nw small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.nw strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 22px/1 var(--d);margin:3px 0 4px;overflow-wrap:anywhere}.nw .lo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw .tx{color:var(--ink)}.nw .tx::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--acc)}
+#now{margin-bottom:26px}#nmore{width:100%;margin-top:8px;background:var(--deep);color:var(--soft);box-shadow:none}@media(min-width:900px){#nmore{width:auto}}
 footer{background:var(--deep);color:var(--soft);font-size:14px;padding-block:20px}
 dialog{border:0;padding:0;border-radius:10px;background:var(--deep);color:var(--ink);width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 dialog::backdrop{background:#120206cc}
@@ -161,7 +165,7 @@ dialog{overscroll-behavior:contain}dialog:focus{outline:0}.sheet{width:min(460px
 <main class="in"><section id="wait">
 <div id="msg" role="status"><h2>Открываем афишу…</h2></div>
 <div id="body" hidden>
-<button id="tm"></button><div class="ctl"><div class="seg"><button data-vw="wall">Афиша</button><button data-vw="year">Год</button></div></div><div class="chips" id="chips" role="group" aria-label="Тип события"></div>
+<button id="tm"></button><section id="now" hidden><h2>Уже можно смотреть</h2><div id="nwall"></div><button class="btn q" id="nmore" hidden></button></section><div class="ctl"><div class="seg"><button data-vw="wall">Афиша</button><button data-vw="year">Год</button></div></div><div class="chips" id="chips" role="group" aria-label="Тип события"></div>
 <div id="yr" hidden><div id="tape"></div><div id="later" hidden></div></div>
 <div class="wall" id="wall"></div>
 <section id="past" hidden><h2 class="sec" style="margin-bottom:18px">Уже вышло</h2><div class="wall" id="pwall"></div></section>
@@ -257,6 +261,9 @@ const DONE={tv:'Посмотрено',film:'Посмотрено',game:'Прой
 let marks={};try{marks=JSON.parse(localStorage.getItem('marks'))||{}}catch{}
 const mark=e=>own(marks,e.id)?marks[e.id]:'';
 const card=e=>`<button class="card" data-id="${esc(e.id)}">${face(e).replace(/<b class="">1<\/b><small>день<\/small>/,'<b class="w">Завтра</b><small></small>').replace(/(<span style="[^"]*">)/,(_,a)=>a+tagOf(e))}${mark(e)?`<em>${mark(e)=='d'?DONE[kind(e)]:'Жду'}</em>`:''}${badge(e)}</button>`;
+// «Уже можно смотреть»: вышло, но не потеряно. Кино, пока есть сеансы; остальное и кино не из проката 14 дней. «Посмотрено» убирает вниз
+let nall=false;const can=e=>{if(!out(e)||mark(e)=='d')return false;const w=when(e);if(kind(e)=='film'&&M.size){const m=kzOf(e);if(m)return!A[m.id]||rawDays(m).length>0;if(e.kz||/^(в кино|кинотеатр)/i.test(e.where||''))return false}return w.exact&&diff(w.t)>=-14};
+const nrow=e=>{const n=-diff(when(e).t),t=tagOf(e).replace(/<[^>]*>/g,''),b=badge(e).replace(/<[^>]*>/g,''),wh=/^(в кино|кинотеатр)$/i.test(e.where||'')?'':e.where;return`<button class="nw" data-id="${esc(e.id)}"><span class="po">${art(e)}${pic(e)}</span><span><small>${esc([KINDS[kind(e)]+', '+(n<1?'сегодня':n==1?'вчера':n+' '+days(n)+' назад'),mark(e)=='w'?'Жду':'',b].filter(Boolean).join(' · '))}</small><strong>${esc(e.title)}</strong>${t||wh?`<small class="lo${t?' tx':''}">${esc(t||wh)}</small>`:''}</span></button>`};
 const mine=e=>{$('vme').innerHTML=[['w','Жду'],...(out(e)||mark(e)=='d'?[['d',DONE[kind(e)]]]:[])].map(([k,v])=>`<button class="btn q" data-m="${k}" aria-pressed="${mark(e)==k}">${v}</button>`).join('')+'<button class="btn q" id="share">Поделиться</button>'};
 // Реакции: Firebase Realtime Database без SDK. Эти настройки не секретные: писать каждому разрешено только под своим именем (database.rules.json).
 const FB={key:'AIzaSyDJyvPEM0_rfUR8joSdZl1OzZapAILwLYk',url:'https://premieres-2frt5-default-rtdb.europe-west1.firebasedatabase.app'},AUTH='https://identitytoolkit.googleapis.com/v1/accounts:signUp',TOK='https://securetoken.googleapis.com/v1/token';
@@ -362,7 +369,7 @@ $('yr').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset
 $('ml').onclick=x=>{const b=x.target.closest('button');if(b){$('mon').close();show(b.dataset.id)}};
 function render(){if(!loaded)return;today=new Date().toDateString();$('msg').hidden=ev.length>0;$('body').hidden=!ev.length;
  if(!ev.length)say('Афиша пока пустая','Добавьте первую премьеру: понадобятся название и дата, а постер нарисуется сам.');
- const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old=s.filter(out).reverse();const f=e=>filt=='all'||(filt[0]=='_'?mark(e)==filt[1]:kind(e)==filt);if(!ev.some(f))filt='all';
+ const s=[...ev].sort((a,b)=>key(a)-key(b)),up=s.filter(e=>!out(e)),old0=s.filter(out).reverse(),nw=old0.filter(can),old=old0.filter(e=>!nw.includes(e));$('now').hidden=!nw.length;$('nwall').innerHTML=(nall?nw:nw.slice(0,3)).map(nrow).join('');$('nmore').hidden=nall||nw.length<4;$('nmore').textContent='Ещё '+(nw.length-3);const f=e=>filt=='all'||(filt[0]=='_'?mark(e)==filt[1]:kind(e)==filt);if(!ev.some(f))filt='all';
  lead=up.find(e=>when(e).exact&&(when(e).t>Date.now()||diff(when(e).t)==0))||null;
  $('chips').innerHTML=[['all','Все'],...Object.entries(KINDS).filter(([k])=>ev.some(e=>kind(e)==k)),...[['_w','Я жду'],['_d','Уже видели']].filter(([k])=>ev.some(e=>mark(e)==k[1])).map(([k,v])=>[k,v+': '+ev.filter(e=>mark(e)==k[1]).length])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==filt}">${v}</button>`).join('');
  $('wall').innerHTML=up.filter(f).map(card).join('')||(filt=='_d'?'':'<p>Здесь пока нет будущих премьер.</p>');$('pwall').innerHTML=old.filter(f).map(card).join('');$('past').hidden=!old.some(f);
@@ -417,7 +424,7 @@ const seek=(id,t)=>{forCover=id;$('fh').textContent=id?'Обложка для к
 $('add').onclick=()=>seek(null,'');$('cover').onclick=()=>{$('view').close();seek(cur.id,cur.title)};$('edit').onclick=()=>{$('view').close();open(cur)};$('tm').onclick=()=>show(lead.id);
 $('del').onclick=async()=>{const{id,...d}=cur;try{await db.doc('events/'+id).delete();gone={id,d};$('view').close();toast('Событие удалено',1)}catch(q){$('view').close();toast(why(q))}};
 $('undo').onclick=async()=>{$('toast').hidden=true;if(undoF){const f=undoF;undoF=null;return f()}try{await db.doc('events/'+gone.id).set(gone.d)}catch(q){toast(why(q))}};
-for(const i of['wall','pwall'])$(i).onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)};
+$('nmore').onclick=()=>{nall=true;render()};for(const i of['wall','pwall','nwall'])$(i).onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;render()}};
 
 // Хранилище: events.json в репозитории этого сайта. Читают все, пишет тот, у кого есть ключ GitHub.
@@ -535,14 +542,16 @@ const pre=m=>{const d=rawDays(m)[0];return m.pre&&!!d&&dd(d)>now()},hasIm=m=>Obj
 let offP=Object.keys(S.sh||{}),offM=false;const offs=()=>{const o=dig(pool,'kino','off')||{},c=Object.fromEntries(Object.entries(o).filter(([k,v])=>/^\d+$/.test(k)&&typeof v=='string'));return seen?c:{...S.sh,...c}};
 const offSync=()=>{if(full&&!offM&&isIn()&&S.off.length){offM=true;const L=S.off;S.off=[];for(const id of L){const n=offName(id);seat('kino/off/'+id,n);put('kino/off/'+id,n).catch(()=>{S.off.push(id);seat('kino/off/'+id,null);redraw()})}}
  const o=offs(),back=offP.some(k=>!(k in o));offP=Object.keys(o);if(seen){S.sh=o;keepS()}if(back)again1()},again1=()=>{for(const k in waitDay)delete waitDay[k];if(S.tab=='kino'&&KD)loadDay(KD).then(kino)};
-const hid=m=>m.id in offs()||S.off.includes(m.id)||HI.some(([k,,f])=>S.hide[k]&&f(m));
+const hid=m=>[m.id,...m.also].some(i=>i in offs()||S.off.includes(i))||HI.some(([k,,f])=>S.hide[k]&&f(m));
 // сеансы: пары [фильм, день]; у дубляжа отдельная запись на kino.kz, она лежит в m.also
 const sess=async(P)=>{const L=P.flatMap(([m,d])=>[m.id,...m.also].map(id=>[m,d,id])),R=await kq(L.map(([,d,id])=>['sessions.getSessions',{id,date:d}])),fresh={};L.forEach(([m,d,id],i)=>{const r=R[i];if(!r)return;for(const x of r.available_dates||[])(A[m.id]??=new Set).add(x);if(r.sessions?.length)(A[m.id]??=new Set).add(d);const k=m.id+' '+d;(fresh[k]??=[m,d,[]])[2].push(...(r.sessions||[]).map(({session:s,cinema:c,hall:h})=>(CNM[c.id]=c.name,1)&&[s.session_id,s.hour+':'+s.minutes,s.lang_label||'',c.id,(h.name||'')+((h.fdx||s.is_fdx)&&!/4dx/i.test(h.name)?' 4DX':HT[c.id+h.name]||''),s.adult||s.vip||s.student||s.child||0,id,d]))});
  for(const[m,d,L]of Object.values(fresh)){(T[m.id]??={})[d]=L;for(const s of L)byId[s[0]]={m,d,s}}};
+// казахские буквы в названии: у пары «русская и казахская озвучка» главной делаем русскую
+const KZN=/[әғқңөұүһі]/i;
 const boot=()=>listing??=(async()=>{const t=new Date,to=new Date(+t+45*864e5),[l]=await kq([['sessions.findMovies',{startDate:iso(t),endDate:iso(to)}]]);if(!Array.isArray(l))throw Error('список');
  const need=l.filter(m=>!lands[m.id]);if(need.length){const R=await kq(need.map(m=>['movies.getMovie',{id:m.id}])).catch(()=>[]);need.forEach((m,i)=>{const g=R[i];if(g)lands[m.id]=[String(g.production||'').replace(/,?\s*\d{4}\s*$/,'').trim(),g.director||'',g.duration||0]});cached('kzm',Object.fromEntries(l.filter(m=>lands[m.id]).map(m=>[m.id,lands[m.id]])))}
- const n=new Map,seen={};for(const x of l){const[land,dir,dur]=lands[x.id]||['','',0],m={id:x.id,name:x.name,orig:x.name_origin||'',pre:!!x.is_pre_sales,age:x.age_restriction,g:(x.genres||[]).map(g=>g.title),land,dur:dur||x.duration,poster:x.small_poster||'',prem:String(x.premiere_kaz||'').slice(0,10),also:[]},k=dir&&dur?[dir,dur,land,m.prem].join('|'):'';if(k&&seen[k]){seen[k].also.push(m.id);continue}if(k)seen[k]=m;n.set(m.id,m)}
- M=n;listAt=now();bad=false})().catch(e=>{bad=true;throw e}).finally(()=>listing=null);
+ const n=new Map,seen={};for(const x of l){const[land,dir,dur]=lands[x.id]||['','',0],m={id:x.id,name:x.name,orig:x.name_origin||'',pre:!!x.is_pre_sales,age:x.age_restriction,g:(x.genres||[]).map(g=>g.title),land,dur:dur||x.duration,poster:x.small_poster||'',prem:String(x.premiere_kaz||'').slice(0,10),also:[]},k=dir&&dur?[dir,dur,land,m.prem].join('|'):'';if(k&&seen[k]){const p=seen[k];if(KZN.test(p.name)&&!KZN.test(m.name))Object.assign(p,{...m,also:[p.id,...p.also]});else p.also.push(m.id);continue}if(k)seen[k]=m;n.set(m.id,m)}
+ M=new Map([...n.values()].map(m=>[m.id,m]));listAt=now();bad=false})().catch(e=>{bad=true;throw e}).finally(()=>listing=null);
 // метки на карточках афиши: только для фильмов, которые нашлись на kino.kz
 const tags=async()=>{if(!M.size||now()-listAt>9e5)await boot();const L=ev.map(kzOf).filter(Boolean);if(!L.length)return render();await sess(L.map(m=>[m,m.prem>iso(new Date)?m.prem:iso(new Date)]));await sess(L.flatMap(m=>rawDays(m).filter(d=>!T[m.id]?.[d]).slice(0,8).map(d=>[m,d])));render();if($('view').open)FD?film():enter()};
 const tagOf=e=>{const m=kzOf(e);if(!m||!rawDays(m).length)return'';return hasIm(m)?'<span class="tk im">Есть IMAX</span>':`<span class="tk">${pre(m)?'Предпродажа':'Билеты в продаже'}</span>`};
